@@ -1,0 +1,21 @@
+{
+  "name": "gltf-compression-benchmark",
+  "version": "1.0.0",
+  "description": "Benchmark comparing Draco and Meshopt compression for glTF 2.0 assets",
+  "type": "module",
+  "scripts": {
+    "benchmark": "node scripts/benchmark.js",
+    "benchmark:resume": "node scripts/benchmark.js --resume",
+    "report": "node scripts/generate-report.js",
+    "start": "npm run benchmark && npm run report"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.3.0",
+    "@gltf-transform/extensions": "^4.3.0",
+    "@gltf-transform/functions": "^4.3.0",
+    "draco3dgltf": "^1.5.7",
+    "gltfpack": "^1.1.0",
+    "meshoptimizer": "^0.22.0"
+  },
+  "license": "MIT"
+}

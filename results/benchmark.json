@@ -1,0 +1,3743 @@
+[
+  {
+    "name": "ABeautifulGame",
+    "sourceFormat": "glb",
+    "originalSize": 42970672,
+    "draco": {
+      "size": 21080296
+    },
+    "meshoptTransform": {
+      "size": 21361132
+    },
+    "meshoptGltfpack": {
+      "size": 20575292
+    },
+    "geometry": {
+      "originalSize": 14022844,
+      "draco": {
+        "size": 1140168
+      },
+      "meshoptTransform": {
+        "size": 1513788
+      },
+      "meshoptGltfpack": {
+        "size": 985728
+      }
+    }
+  },
+  {
+    "name": "AlphaBlendModeTest",
+    "sourceFormat": "glb",
+    "originalSize": 2975888,
+    "draco": {
+      "size": 2971304
+    },
+    "meshoptTransform": {
+      "size": 2973404
+    },
+    "meshoptGltfpack": {
+      "size": 2968780
+    },
+    "geometry": {
+      "originalSize": 10216,
+      "draco": {
+        "size": 7956
+      },
+      "meshoptTransform": {
+        "size": 8636
+      },
+      "meshoptGltfpack": {
+        "size": 5452
+      }
+    }
+  },
+  {
+    "name": "AnimatedColorsCube",
+    "sourceFormat": "glb",
+    "originalSize": 14904,
+    "draco": {
+      "size": 13300
+    },
+    "meshoptTransform": {
+      "size": 6972
+    },
+    "meshoptGltfpack": {
+      "error": "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"
+    },
+    "geometry": {
+      "originalSize": 14540,
+      "draco": {
+        "size": 12932
+      },
+      "meshoptTransform": {
+        "size": 6612
+      },
+      "meshoptGltfpack": {
+        "size": 2856
+      }
+    }
+  },
+  {
+    "name": "AnimatedCube",
+    "sourceFormat": "gltf",
+    "originalSize": 569300,
+    "draco": {
+      "size": 567820
+    },
+    "meshoptTransform": {
+      "size": 569708
+    },
+    "meshoptGltfpack": {
+      "size": 569468
+    },
+    "geometry": {
+      "originalSize": 2124,
+      "draco": {
+        "size": 1340
+      },
+      "meshoptTransform": {
+        "size": 2640
+      },
+      "meshoptGltfpack": {
+        "size": 1860
+      }
+    }
+  },
+  {
+    "name": "AnimatedMorphCube",
+    "sourceFormat": "glb",
+    "originalSize": 6816,
+    "draco": {
+      "size": 5996
+    },
+    "meshoptTransform": {
+      "size": 6928
+    },
+    "meshoptGltfpack": {
+      "size": 4108
+    },
+    "geometry": {
+      "originalSize": 5396,
+      "draco": {
+        "size": 4932
+      },
+      "meshoptTransform": {
+        "size": 5640
+      },
+      "meshoptGltfpack": {
+        "size": 2928
+      }
+    }
+  },
+  {
+    "name": "AnimatedTriangle",
+    "sourceFormat": "gltf",
+    "originalSize": null,
+    "draco": null,
+    "meshoptTransform": null,
+    "meshoptGltfpack": null,
+    "geometry": {
+      "originalSize": null,
+      "draco": null,
+      "meshoptTransform": null,
+      "meshoptGltfpack": null
+    },
+    "error": "GLB must have 0–1 buffers."
+  },
+  {
+    "name": "AnimationPointerUVs",
+    "sourceFormat": "glb",
+    "originalSize": 7935776,
+    "draco": {
+      "size": 2839684
+    },
+    "meshoptTransform": {
+      "size": 2973828
+    },
+    "meshoptGltfpack": {
+      "size": 2644356
+    },
+    "geometry": {
+      "originalSize": 3461292,
+      "draco": {
+        "size": 336536
+      },
+      "meshoptTransform": {
+        "size": 493372
+      },
+      "meshoptGltfpack": {
+        "size": 147940
+      }
+    }
+  },
+  {
+    "name": "AnisotropyBarnLamp",
+    "sourceFormat": "glb",
+    "originalSize": 7833340,
+    "draco": {
+      "size": 7485100
+    },
+    "meshoptTransform": {
+      "size": 7511536
+    },
+    "meshoptGltfpack": {
+      "size": 7498864
+    },
+    "geometry": {
+      "originalSize": 249540,
+      "draco": {
+        "size": 34788
+      },
+      "meshoptTransform": {
+        "size": 61572
+      },
+      "meshoptGltfpack": {
+        "size": 50140
+      }
+    }
+  },
+  {
+    "name": "AnisotropyDiscTest",
+    "sourceFormat": "glb",
+    "originalSize": 240768,
+    "draco": {
+      "size": 153500
+    },
+    "meshoptTransform": {
+      "size": 158468
+    },
+    "meshoptGltfpack": {
+      "size": 160720
+    },
+    "geometry": {
+      "originalSize": 103384,
+      "draco": {
+        "size": 17600
+      },
+      "meshoptTransform": {
+        "size": 24452
+      },
+      "meshoptGltfpack": {
+        "size": 23620
+      }
+    }
+  },
+  {
+    "name": "AnisotropyRotationTest",
+    "sourceFormat": "glb",
+    "originalSize": 831616,
+    "draco": {
+      "size": 561284
+    },
+    "meshoptTransform": {
+      "size": 558568
+    },
+    "meshoptGltfpack": {
+      "size": 569220
+    },
+    "geometry": {
+      "originalSize": 166292,
+      "draco": {
+        "size": 25128
+      },
+      "meshoptTransform": {
+        "size": 19816
+      },
+      "meshoptGltfpack": {
+        "size": 14340
+      }
+    }
+  },
+  {
+    "name": "AnisotropyStrengthTest",
+    "sourceFormat": "glb",
+    "originalSize": 94364,
+    "draco": {
+      "size": 445176
+    },
+    "meshoptTransform": {
+      "size": 47300
+    },
+    "meshoptGltfpack": {
+      "size": 41112
+    },
+    "geometry": {
+      "originalSize": 53552,
+      "draco": {
+        "size": 344160
+      },
+      "meshoptTransform": {
+        "size": 28628
+      },
+      "meshoptGltfpack": {
+        "size": 27936
+      }
+    }
+  },
+  {
+    "name": "AntiqueCamera",
+    "sourceFormat": "glb",
+    "originalSize": 17539892,
+    "draco": {
+      "size": 16833344
+    },
+    "meshoptTransform": {
+      "size": 16941312
+    },
+    "meshoptGltfpack": {
+      "size": 16906140
+    },
+    "geometry": {
+      "originalSize": 630508,
+      "draco": {
+        "size": 66900
+      },
+      "meshoptTransform": {
+        "size": 140248
+      },
+      "meshoptGltfpack": {
+        "size": 112664
+      }
+    }
+  },
+  {
+    "name": "AttenuationTest",
+    "sourceFormat": "glb",
+    "originalSize": 57700,
+    "draco": {
+      "size": 52496
+    },
+    "meshoptTransform": {
+      "size": 50192
+    },
+    "meshoptGltfpack": {
+      "size": 51172
+    },
+    "geometry": {
+      "originalSize": 21220,
+      "draco": {
+        "size": 17256
+      },
+      "meshoptTransform": {
+        "size": 13636
+      },
+      "meshoptGltfpack": {
+        "size": 14920
+      }
+    }
+  },
+  {
+    "name": "Avocado",
+    "sourceFormat": "glb",
+    "originalSize": 8110172,
+    "draco": {
+      "size": 8092084
+    },
+    "meshoptTransform": {
+      "size": 8094200
+    },
+    "meshoptGltfpack": {
+      "size": 8093464
+    },
+    "geometry": {
+      "originalSize": 14800,
+      "draco": {
+        "size": 3648
+      },
+      "meshoptTransform": {
+        "size": 5704
+      },
+      "meshoptGltfpack": {
+        "size": 4808
+      }
+    }
+  },
+  {
+    "name": "BarramundiFish",
+    "sourceFormat": "glb",
+    "originalSize": 12488256,
+    "draco": {
+      "size": 12386132
+    },
+    "meshoptTransform": {
+      "size": 12390620
+    },
+    "meshoptGltfpack": {
+      "size": 12388396
+    },
+    "geometry": {
+      "originalSize": 76684,
+      "draco": {
+        "size": 12948
+      },
+      "meshoptTransform": {
+        "size": 20620
+      },
+      "meshoptGltfpack": {
+        "size": 17896
+      }
+    }
+  },
+  {
+    "name": "BoomBox",
+    "sourceFormat": "glb",
+    "originalSize": 10614316,
+    "draco": {
+      "size": 10446492
+    },
+    "meshoptTransform": {
+      "size": 10456320
+    },
+    "meshoptGltfpack": {
+      "size": 10451896
+    },
+    "geometry": {
+      "originalSize": 123004,
+      "draco": {
+        "size": 19444
+      },
+      "meshoptTransform": {
+        "size": 33052
+      },
+      "meshoptGltfpack": {
+        "size": 28192
+      }
+    }
+  },
+  {
+    "name": "BoomBoxWithAxes",
+    "sourceFormat": "gltf",
+    "originalSize": 9661408,
+    "draco": {
+      "size": 9173840
+    },
+    "meshoptTransform": {
+      "size": 9203332
+    },
+    "meshoptGltfpack": {
+      "size": 9169416
+    },
+    "geometry": {
+      "originalSize": 349600,
+      "draco": {
+        "size": 54496
+      },
+      "meshoptTransform": {
+        "size": 88356
+      },
+      "meshoptGltfpack": {
+        "size": 69952
+      }
+    }
+  },
+  {
+    "name": "Box",
+    "sourceFormat": "glb",
+    "originalSize": 1580,
+    "draco": {
+      "size": 1084
+    },
+    "meshoptTransform": {
+      "size": 1940
+    },
+    "meshoptGltfpack": {
+      "size": 1852
+    },
+    "geometry": {
+      "originalSize": 1580,
+      "draco": {
+        "size": 1084
+      },
+      "meshoptTransform": {
+        "size": 1940
+      },
+      "meshoptGltfpack": {
+        "size": 1852
+      }
+    }
+  },
+  {
+    "name": "Box With Spaces",
+    "sourceFormat": "gltf",
+    "originalSize": 86708,
+    "draco": {
+      "size": 86080
+    },
+    "meshoptTransform": {
+      "size": 87172
+    },
+    "meshoptGltfpack": {
+      "size": 87336
+    },
+    "geometry": {
+      "originalSize": 1504,
+      "draco": {
+        "size": 1016
+      },
+      "meshoptTransform": {
+        "size": 1848
+      },
+      "meshoptGltfpack": {
+        "size": 1800
+      }
+    }
+  },
+  {
+    "name": "BoxAnimated",
+    "sourceFormat": "glb",
+    "originalSize": 11656,
+    "draco": {
+      "size": 4092
+    },
+    "meshoptTransform": {
+      "size": 6452
+    },
+    "meshoptGltfpack": {
+      "size": 6352
+    },
+    "geometry": {
+      "originalSize": 11408,
+      "draco": {
+        "size": 3844
+      },
+      "meshoptTransform": {
+        "size": 6208
+      },
+      "meshoptGltfpack": {
+        "size": 4296
+      }
+    }
+  },
+  {
+    "name": "BoxInterleaved",
+    "sourceFormat": "glb",
+    "originalSize": 1548,
+    "draco": {
+      "size": 1052
+    },
+    "meshoptTransform": {
+      "size": 1908
+    },
+    "meshoptGltfpack": {
+      "size": 1820
+    },
+    "geometry": {
+      "originalSize": 1548,
+      "draco": {
+        "size": 1052
+      },
+      "meshoptTransform": {
+        "size": 1908
+      },
+      "meshoptGltfpack": {
+        "size": 1820
+      }
+    }
+  },
+  {
+    "name": "BoxTextured",
+    "sourceFormat": "glb",
+    "originalSize": 5824,
+    "draco": {
+      "size": 5224
+    },
+    "meshoptTransform": {
+      "size": 6364
+    },
+    "meshoptGltfpack": {
+      "size": 6336
+    },
+    "geometry": {
+      "originalSize": 1540,
+      "draco": {
+        "size": 1044
+      },
+      "meshoptTransform": {
+        "size": 1896
+      },
+      "meshoptGltfpack": {
+        "size": 1816
+      }
+    }
+  },
+  {
+    "name": "BoxTexturedNonPowerOfTwo",
+    "sourceFormat": "glb",
+    "originalSize": 4512,
+    "draco": {
+      "size": 3912
+    },
+    "meshoptTransform": {
+      "size": 5052
+    },
+    "meshoptGltfpack": {
+      "size": 5020
+    },
+    "geometry": {
+      "originalSize": 1540,
+      "draco": {
+        "size": 1044
+      },
+      "meshoptTransform": {
+        "size": 1896
+      },
+      "meshoptGltfpack": {
+        "size": 1816
+      }
+    }
+  },
+  {
+    "name": "BoxVertexColors",
+    "sourceFormat": "glb",
+    "originalSize": 1728,
+    "draco": {
+      "size": 984
+    },
+    "meshoptTransform": {
+      "size": 2128
+    },
+    "meshoptGltfpack": {
+      "size": 2104
+    },
+    "geometry": {
+      "originalSize": 1728,
+      "draco": {
+        "size": 984
+      },
+      "meshoptTransform": {
+        "size": 2128
+      },
+      "meshoptGltfpack": {
+        "size": 2104
+      }
+    }
+  },
+  {
+    "name": "BrainStem",
+    "sourceFormat": "glb",
+    "originalSize": 3174448,
+    "draco": {
+      "size": 1393368
+    },
+    "meshoptTransform": {
+      "size": 532692
+    },
+    "meshoptGltfpack": {
+      "size": 370460
+    },
+    "geometry": {
+      "originalSize": 3168400,
+      "draco": {
+        "size": 1387316
+      },
+      "meshoptTransform": {
+        "size": 585248
+      },
+      "meshoptGltfpack": {
+        "size": 310672
+      }
+    }
+  },
+  {
+    "name": "Cameras",
+    "sourceFormat": "gltf",
+    "originalSize": 964,
+    "draco": {
+      "size": 1020
+    },
+    "meshoptTransform": {
+      "size": 1640
+    },
+    "meshoptGltfpack": {
+      "size": 1552
+    },
+    "geometry": {
+      "originalSize": 964,
+      "draco": {
+        "size": 1020
+      },
+      "meshoptTransform": {
+        "size": 1640
+      },
+      "meshoptGltfpack": {
+        "size": 1552
+      }
+    }
+  },
+  {
+    "name": "CarbonFibre",
+    "sourceFormat": "glb",
+    "originalSize": 429648,
+    "draco": {
+      "size": 348444
+    },
+    "meshoptTransform": {
+      "size": 365240
+    },
+    "meshoptGltfpack": {
+      "size": 358884
+    },
+    "geometry": {
+      "originalSize": 76204,
+      "draco": {
+        "size": 10052
+      },
+      "meshoptTransform": {
+        "size": 19176
+      },
+      "meshoptGltfpack": {
+        "size": 14880
+      }
+    }
+  },
+  {
+    "name": "CarConcept",
+    "sourceFormat": "glb",
+    "originalSize": 11708680,
+    "draco": {
+      "size": 4191260
+    },
+    "meshoptTransform": {
+      "size": 5193336
+    },
+    "meshoptGltfpack": {
+      "size": 4544480
+    },
+    "geometry": {
+      "originalSize": 5270868,
+      "draco": {
+        "size": 719736
+      },
+      "meshoptTransform": {
+        "size": 1353896
+      },
+      "meshoptGltfpack": {
+        "size": 884604
+      }
+    }
+  },
+  {
+    "name": "CesiumMan",
+    "sourceFormat": "glb",
+    "originalSize": 427948,
+    "draco": {
+      "size": 243212
+    },
+    "meshoptTransform": {
+      "size": 227680
+    },
+    "meshoptGltfpack": {
+      "size": 207768
+    },
+    "geometry": {
+      "originalSize": 238468,
+      "draco": {
+        "size": 75856
+      },
+      "meshoptTransform": {
+        "size": 58816
+      },
+      "meshoptGltfpack": {
+        "size": 30784
+      }
+    }
+  },
+  {
+    "name": "CesiumMilkTruck",
+    "sourceFormat": "glb",
+    "originalSize": 369724,
+    "draco": {
+      "size": 240096
+    },
+    "meshoptTransform": {
+      "size": 264096
+    },
+    "meshoptGltfpack": {
+      "size": 249700
+    },
+    "geometry": {
+      "originalSize": 117856,
+      "draco": {
+        "size": 16780
+      },
+      "meshoptTransform": {
+        "size": 32492
+      },
+      "meshoptGltfpack": {
+        "size": 22132
+      }
+    }
+  },
+  {
+    "name": "ChairDamaskPurplegold",
+    "sourceFormat": "glb",
+    "originalSize": 2028800,
+    "draco": {
+      "size": 1771816
+    },
+    "meshoptTransform": {
+      "size": 1851000
+    },
+    "meshoptGltfpack": {
+      "size": 1786540
+    },
+    "geometry": {
+      "originalSize": 219684,
+      "draco": {
+        "size": 42820
+      },
+      "meshoptTransform": {
+        "size": 69648
+      },
+      "meshoptGltfpack": {
+        "size": 46972
+      }
+    }
+  },
+  {
+    "name": "ChronographWatch",
+    "sourceFormat": "glb",
+    "originalSize": 7441296,
+    "draco": {
+      "size": 3879408
+    },
+    "meshoptTransform": {
+      "size": 4431968
+    },
+    "meshoptGltfpack": {
+      "size": 4239100
+    },
+    "geometry": {
+      "originalSize": 3134364,
+      "draco": {
+        "size": 402728
+      },
+      "meshoptTransform": {
+        "size": 777520
+      },
+      "meshoptGltfpack": {
+        "size": 601400
+      }
+    }
+  },
+  {
+    "name": "ClearCoatCarPaint",
+    "sourceFormat": "glb",
+    "originalSize": 116824,
+    "draco": {
+      "size": 54160
+    },
+    "meshoptTransform": {
+      "size": 66808
+    },
+    "meshoptGltfpack": {
+      "size": 62280
+    },
+    "geometry": {
+      "originalSize": 61332,
+      "draco": {
+        "size": 9528
+      },
+      "meshoptTransform": {
+        "size": 17916
+      },
+      "meshoptGltfpack": {
+        "size": 14448
+      }
+    }
+  },
+  {
+    "name": "ClearCoatTest",
+    "sourceFormat": "glb",
+    "originalSize": 258080,
+    "draco": {
+      "size": 336888
+    },
+    "meshoptTransform": {
+      "size": 214144
+    },
+    "meshoptGltfpack": {
+      "size": 216980
+    },
+    "geometry": {
+      "originalSize": 54680,
+      "draco": {
+        "size": 127592
+      },
+      "meshoptTransform": {
+        "size": 29644
+      },
+      "meshoptGltfpack": {
+        "size": 17360
+      }
+    }
+  },
+  {
+    "name": "ClearcoatWicker",
+    "sourceFormat": "glb",
+    "originalSize": 1299516,
+    "draco": {
+      "size": 1236876
+    },
+    "meshoptTransform": {
+      "size": 1249528
+    },
+    "meshoptGltfpack": {
+      "size": 1245476
+    },
+    "geometry": {
+      "originalSize": 61160,
+      "draco": {
+        "size": 9380
+      },
+      "meshoptTransform": {
+        "size": 17768
+      },
+      "meshoptGltfpack": {
+        "size": 14388
+      }
+    }
+  },
+  {
+    "name": "CommercialRefrigerator",
+    "sourceFormat": "glb",
+    "originalSize": 10128676,
+    "draco": {
+      "size": 2976808
+    },
+    "meshoptTransform": {
+      "size": 3768020
+    },
+    "meshoptGltfpack": {
+      "size": 3361192
+    },
+    "geometry": {
+      "originalSize": 5296168,
+      "draco": {
+        "size": 465920
+      },
+      "meshoptTransform": {
+        "size": 921508
+      },
+      "meshoptGltfpack": {
+        "size": 790800
+      }
+    }
+  },
+  {
+    "name": "CompareAlphaCoverage",
+    "sourceFormat": "glb",
+    "originalSize": 3870552,
+    "draco": {
+      "size": 3868224
+    },
+    "meshoptTransform": {
+      "size": 3867932
+    },
+    "meshoptGltfpack": {
+      "size": 3868652
+    },
+    "geometry": {
+      "originalSize": 7468,
+      "draco": {
+        "size": 5576
+      },
+      "meshoptTransform": {
+        "size": 5352
+      },
+      "meshoptGltfpack": {
+        "error": "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"
+      }
+    }
+  },
+  {
+    "name": "CompareAmbientOcclusion",
+    "sourceFormat": "glb",
+    "originalSize": 4826928,
+    "draco": {
+      "size": 1811868
+    },
+    "meshoptTransform": {
+      "size": 1941564
+    },
+    "meshoptGltfpack": {
+      "size": 1690948
+    },
+    "geometry": {
+      "originalSize": 2917280,
+      "draco": {
+        "size": 383708
+      },
+      "meshoptTransform": {
+        "size": 498944
+      },
+      "meshoptGltfpack": {
+        "size": 234608
+      }
+    }
+  },
+  {
+    "name": "CompareAnisotropy",
+    "sourceFormat": "glb",
+    "originalSize": 1083616,
+    "draco": {
+      "size": 330940
+    },
+    "meshoptTransform": {
+      "size": 357976
+    },
+    "meshoptGltfpack": {
+      "size": 334280
+    },
+    "geometry": {
+      "originalSize": 684312,
+      "draco": {
+        "size": 69804
+      },
+      "meshoptTransform": {
+        "size": 72528
+      },
+      "meshoptGltfpack": {
+        "size": 61032
+      }
+    }
+  },
+  {
+    "name": "CompareBaseColor",
+    "sourceFormat": "glb",
+    "originalSize": 1507044,
+    "draco": {
+      "size": 436564
+    },
+    "meshoptTransform": {
+      "size": 515148
+    },
+    "meshoptGltfpack": {
+      "size": 441340
+    },
+    "geometry": {
+      "originalSize": 887488,
+      "draco": {
+        "size": 29296
+      },
+      "meshoptTransform": {
+        "size": 82140
+      },
+      "meshoptGltfpack": {
+        "size": 30364
+      }
+    }
+  },
+  {
+    "name": "CompareClearcoat",
+    "sourceFormat": "glb",
+    "originalSize": 193132,
+    "draco": {
+      "size": 120088
+    },
+    "meshoptTransform": {
+      "size": 116788
+    },
+    "meshoptGltfpack": {
+      "size": 113780
+    },
+    "geometry": {
+      "originalSize": 74164,
+      "draco": {
+        "size": 13624
+      },
+      "meshoptTransform": {
+        "size": 9588
+      },
+      "meshoptGltfpack": {
+        "size": 8296
+      }
+    }
+  },
+  {
+    "name": "CompareDispersion",
+    "sourceFormat": "glb",
+    "originalSize": 59484,
+    "draco": {
+      "size": 53616
+    },
+    "meshoptTransform": {
+      "size": 55324
+    },
+    "meshoptGltfpack": {
+      "error": "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"
+    },
+    "geometry": {
+      "originalSize": 8104,
+      "draco": {
+        "size": 3572
+      },
+      "meshoptTransform": {
+        "size": 4752
+      },
+      "meshoptGltfpack": {
+        "size": 3972
+      }
+    }
+  },
+  {
+    "name": "CompareEmissiveStrength",
+    "sourceFormat": "glb",
+    "originalSize": 111268,
+    "draco": {
+      "size": 62576
+    },
+    "meshoptTransform": {
+      "size": 64644
+    },
+    "meshoptGltfpack": {
+      "size": 61208
+    },
+    "geometry": {
+      "originalSize": 49768,
+      "draco": {
+        "size": 9416
+      },
+      "meshoptTransform": {
+        "size": 9452
+      },
+      "meshoptGltfpack": {
+        "size": 8104
+      }
+    }
+  },
+  {
+    "name": "CompareIor",
+    "sourceFormat": "glb",
+    "originalSize": 212428,
+    "draco": {
+      "size": 163732
+    },
+    "meshoptTransform": {
+      "size": 166500
+    },
+    "meshoptGltfpack": {
+      "size": 162380
+    },
+    "geometry": {
+      "originalSize": 50632,
+      "draco": {
+        "size": 10272
+      },
+      "meshoptTransform": {
+        "size": 10728
+      },
+      "meshoptGltfpack": {
+        "size": 8576
+      }
+    }
+  },
+  {
+    "name": "CompareIridescence",
+    "sourceFormat": "glb",
+    "originalSize": 214260,
+    "draco": {
+      "size": 165572
+    },
+    "meshoptTransform": {
+      "size": 167620
+    },
+    "meshoptGltfpack": {
+      "size": 164508
+    },
+    "geometry": {
+      "originalSize": 49556,
+      "draco": {
+        "size": 9204
+      },
+      "meshoptTransform": {
+        "size": 9216
+      },
+      "meshoptGltfpack": {
+        "size": 7932
+      }
+    }
+  },
+  {
+    "name": "CompareMetallic",
+    "sourceFormat": "glb",
+    "originalSize": 171672,
+    "draco": {
+      "size": 123000
+    },
+    "meshoptTransform": {
+      "size": 125048
+    },
+    "meshoptGltfpack": {
+      "size": 121768
+    },
+    "geometry": {
+      "originalSize": 49428,
+      "draco": {
+        "size": 9096
+      },
+      "meshoptTransform": {
+        "size": 9108
+      },
+      "meshoptGltfpack": {
+        "size": 7832
+      }
+    }
+  },
+  {
+    "name": "CompareNormal",
+    "sourceFormat": "glb",
+    "originalSize": 220456,
+    "draco": {
+      "size": 110632
+    },
+    "meshoptTransform": {
+      "size": 129328
+    },
+    "meshoptGltfpack": {
+      "size": 121840
+    },
+    "geometry": {
+      "originalSize": 117260,
+      "draco": {
+        "size": 18356
+      },
+      "meshoptTransform": {
+        "size": 32808
+      },
+      "meshoptGltfpack": {
+        "size": 26332
+      }
+    }
+  },
+  {
+    "name": "CompareRoughness",
+    "sourceFormat": "glb",
+    "originalSize": 155144,
+    "draco": {
+      "size": 106472
+    },
+    "meshoptTransform": {
+      "size": 108520
+    },
+    "meshoptGltfpack": {
+      "size": 105228
+    },
+    "geometry": {
+      "originalSize": 49448,
+      "draco": {
+        "size": 9112
+      },
+      "meshoptTransform": {
+        "size": 9128
+      },
+      "meshoptGltfpack": {
+        "size": 7836
+      }
+    }
+  },
+  {
+    "name": "CompareSheen",
+    "sourceFormat": "glb",
+    "originalSize": 883472,
+    "draco": {
+      "size": 834780
+    },
+    "meshoptTransform": {
+      "size": 836828
+    },
+    "meshoptGltfpack": {
+      "size": 833624
+    },
+    "geometry": {
+      "originalSize": 49580,
+      "draco": {
+        "size": 9228
+      },
+      "meshoptTransform": {
+        "size": 9240
+      },
+      "meshoptGltfpack": {
+        "size": 7960
+      }
+    }
+  },
+  {
+    "name": "CompareSpecular",
+    "sourceFormat": "glb",
+    "originalSize": 1407888,
+    "draco": {
+      "size": 1206512
+    },
+    "meshoptTransform": {
+      "size": 1216064
+    },
+    "meshoptGltfpack": {
+      "size": 1205964
+    },
+    "geometry": {
+      "originalSize": 189352,
+      "draco": {
+        "size": 24756
+      },
+      "meshoptTransform": {
+        "size": 24748
+      },
+      "meshoptGltfpack": {
+        "size": 21992
+      }
+    }
+  },
+  {
+    "name": "CompareTransmission",
+    "sourceFormat": "glb",
+    "originalSize": 355500,
+    "draco": {
+      "size": 114476
+    },
+    "meshoptTransform": {
+      "size": 120836
+    },
+    "meshoptGltfpack": {
+      "size": 110104
+    },
+    "geometry": {
+      "originalSize": 224752,
+      "draco": {
+        "size": 32104
+      },
+      "meshoptTransform": {
+        "size": 30180
+      },
+      "meshoptGltfpack": {
+        "size": 22668
+      }
+    }
+  },
+  {
+    "name": "CompareVolume",
+    "sourceFormat": "glb",
+    "originalSize": 398240,
+    "draco": {
+      "size": 157216
+    },
+    "meshoptTransform": {
+      "size": 163580
+    },
+    "meshoptGltfpack": {
+      "size": 152856
+    },
+    "geometry": {
+      "originalSize": 224932,
+      "draco": {
+        "size": 32284
+      },
+      "meshoptTransform": {
+        "size": 30360
+      },
+      "meshoptGltfpack": {
+        "size": 22880
+      }
+    }
+  },
+  {
+    "name": "Corset",
+    "sourceFormat": "glb",
+    "originalSize": 13491468,
+    "draco": {
+      "size": 12952108
+    },
+    "meshoptTransform": {
+      "size": 12976680
+    },
+    "meshoptGltfpack": {
+      "size": 12961540
+    },
+    "geometry": {
+      "originalSize": 387008,
+      "draco": {
+        "size": 57600
+      },
+      "meshoptTransform": {
+        "size": 93772
+      },
+      "meshoptGltfpack": {
+        "size": 77284
+      }
+    }
+  },
+  {
+    "name": "Cube",
+    "sourceFormat": "gltf",
+    "originalSize": 568800,
+    "draco": {
+      "size": 567324
+    },
+    "meshoptTransform": {
+      "size": 568776
+    },
+    "meshoptGltfpack": {
+      "size": 568304
+    },
+    "geometry": {
+      "originalSize": 1796,
+      "draco": {
+        "size": 1012
+      },
+      "meshoptTransform": {
+        "size": 1892
+      },
+      "meshoptGltfpack": {
+        "size": 1844
+      }
+    }
+  },
+  {
+    "name": "CubeVisibility",
+    "sourceFormat": "glb",
+    "originalSize": 2824,
+    "draco": {
+      "size": 3264
+    },
+    "meshoptTransform": {
+      "size": 3452
+    },
+    "meshoptGltfpack": {
+      "size": 2960
+    },
+    "geometry": {
+      "originalSize": 2668,
+      "draco": {
+        "size": 3104
+      },
+      "meshoptTransform": {
+        "size": 3296
+      },
+      "meshoptGltfpack": {
+        "size": 2960
+      }
+    }
+  },
+  {
+    "name": "DamagedHelmet",
+    "sourceFormat": "glb",
+    "originalSize": 3773736,
+    "draco": {
+      "size": 3293532
+    },
+    "meshoptTransform": {
+      "size": 3400508
+    },
+    "meshoptGltfpack": {
+      "size": 3350308
+    },
+    "geometry": {
+      "originalSize": 443128,
+      "draco": {
+        "size": 58504
+      },
+      "meshoptTransform": {
+        "size": 111428
+      },
+      "meshoptGltfpack": {
+        "size": 94704
+      }
+    }
+  },
+  {
+    "name": "DiffuseTransmissionPlant",
+    "sourceFormat": "glb",
+    "originalSize": 5751688,
+    "draco": {
+      "size": 4038524
+    },
+    "meshoptTransform": {
+      "size": 4187964
+    },
+    "meshoptGltfpack": {
+      "size": 4120816
+    },
+    "geometry": {
+      "originalSize": 1770064,
+      "draco": {
+        "size": 376664
+      },
+      "meshoptTransform": {
+        "size": 486192
+      },
+      "meshoptGltfpack": {
+        "size": 291288
+      }
+    }
+  },
+  {
+    "name": "DiffuseTransmissionTeacup",
+    "sourceFormat": "glb",
+    "originalSize": 4794224,
+    "draco": {
+      "size": 1829112
+    },
+    "meshoptTransform": {
+      "size": 2487576
+    },
+    "meshoptGltfpack": {
+      "size": 1890304
+    },
+    "geometry": {
+      "originalSize": 2369572,
+      "draco": {
+        "size": 65712
+      },
+      "meshoptTransform": {
+        "size": 503076
+      },
+      "meshoptGltfpack": {
+        "size": 103136
+      }
+    }
+  },
+  {
+    "name": "DiffuseTransmissionTest",
+    "sourceFormat": "glb",
+    "originalSize": 233416,
+    "draco": {
+      "size": 58380
+    },
+    "meshoptTransform": {
+      "size": 55612
+    },
+    "meshoptGltfpack": {
+      "size": 50664
+    },
+    "geometry": {
+      "originalSize": 153420,
+      "draco": {
+        "size": 43348
+      },
+      "meshoptTransform": {
+        "size": 40688
+      },
+      "meshoptGltfpack": {
+        "size": 32308
+      }
+    }
+  },
+  {
+    "name": "DirectionalLight",
+    "sourceFormat": "glb",
+    "originalSize": 453416,
+    "draco": {
+      "size": 68244
+    },
+    "meshoptTransform": {
+      "size": 40336
+    },
+    "meshoptGltfpack": {
+      "size": 38444
+    },
+    "geometry": {
+      "originalSize": 453416,
+      "draco": {
+        "size": 68244
+      },
+      "meshoptTransform": {
+        "size": 40336
+      },
+      "meshoptGltfpack": {
+        "size": 38316
+      }
+    }
+  },
+  {
+    "name": "DispersionTest",
+    "sourceFormat": "glb",
+    "originalSize": 2310424,
+    "draco": {
+      "size": 183896
+    },
+    "meshoptTransform": {
+      "size": 702976
+    },
+    "meshoptGltfpack": {
+      "size": 229512
+    },
+    "geometry": {
+      "originalSize": 1791576,
+      "draco": {
+        "size": 146540
+      },
+      "meshoptTransform": {
+        "size": 317092
+      },
+      "meshoptGltfpack": {
+        "size": 161844
+      }
+    }
+  },
+  {
+    "name": "DragonAttenuation",
+    "sourceFormat": "glb",
+    "originalSize": 6401496,
+    "draco": {
+      "size": 1169400
+    },
+    "meshoptTransform": {
+      "size": 1889124
+    },
+    "meshoptGltfpack": {
+      "size": 1499552
+    },
+    "geometry": {
+      "originalSize": 4705172,
+      "draco": {
+        "size": 440680
+      },
+      "meshoptTransform": {
+        "size": 894068
+      },
+      "meshoptGltfpack": {
+        "size": 525676
+      }
+    }
+  },
+  {
+    "name": "DragonDispersion",
+    "sourceFormat": "glb",
+    "originalSize": 6401568,
+    "draco": {
+      "size": 1159324
+    },
+    "meshoptTransform": {
+      "size": 2059208
+    },
+    "meshoptGltfpack": {
+      "size": 1497188
+    },
+    "geometry": {
+      "originalSize": 4706484,
+      "draco": {
+        "size": 432404
+      },
+      "meshoptTransform": {
+        "size": 893776
+      },
+      "meshoptGltfpack": {
+        "size": 524996
+      }
+    }
+  },
+  {
+    "name": "Duck",
+    "sourceFormat": "glb",
+    "originalSize": 120008,
+    "draco": {
+      "size": 35176
+    },
+    "meshoptTransform": {
+      "size": 48200
+    },
+    "meshoptGltfpack": {
+      "size": 44384
+    },
+    "geometry": {
+      "originalSize": 84164,
+      "draco": {
+        "size": 14804
+      },
+      "meshoptTransform": {
+        "size": 23872
+      },
+      "meshoptGltfpack": {
+        "size": 20916
+      }
+    }
+  },
+  {
+    "name": "EmissiveStrengthTest",
+    "sourceFormat": "glb",
+    "originalSize": 10740,
+    "draco": {
+      "size": 6856
+    },
+    "meshoptTransform": {
+      "size": 7048
+    },
+    "meshoptGltfpack": {
+      "size": 6412
+    },
+    "geometry": {
+      "originalSize": 9216,
+      "draco": {
+        "size": 5684
+      },
+      "meshoptTransform": {
+        "size": 5376
+      },
+      "meshoptGltfpack": {
+        "size": 4868
+      }
+    }
+  },
+  {
+    "name": "EnvironmentTest",
+    "sourceFormat": "gltf",
+    "originalSize": 344940,
+    "draco": {
+      "size": 78584
+    },
+    "meshoptTransform": {
+      "size": 91948
+    },
+    "meshoptGltfpack": {
+      "size": 149984
+    },
+    "geometry": {
+      "originalSize": 269256,
+      "draco": {
+        "size": 56256
+      },
+      "meshoptTransform": {
+        "size": 61020
+      },
+      "meshoptGltfpack": {
+        "size": 104072
+      }
+    }
+  },
+  {
+    "name": "FlightHelmet",
+    "sourceFormat": "gltf",
+    "originalSize": 48382996,
+    "draco": {
+      "size": 45695492
+    },
+    "meshoptTransform": {
+      "size": 45869104
+    },
+    "meshoptGltfpack": {
+      "size": 45774464
+    },
+    "geometry": {
+      "originalSize": 1902656,
+      "draco": {
+        "size": 263920
+      },
+      "meshoptTransform": {
+        "size": 465400
+      },
+      "meshoptGltfpack": {
+        "size": 367884
+      }
+    }
+  },
+  {
+    "name": "Fox",
+    "sourceFormat": "glb",
+    "originalSize": 164252,
+    "draco": {
+      "size": 91924
+    },
+    "meshoptTransform": {
+      "size": 78272
+    },
+    "meshoptGltfpack": {
+      "size": 58948
+    },
+    "geometry": {
+      "originalSize": 116688,
+      "draco": {
+        "size": 57060
+      },
+      "meshoptTransform": {
+        "size": 37632
+      },
+      "meshoptGltfpack": {
+        "size": 9492
+      }
+    }
+  },
+  {
+    "name": "GlamVelvetSofa",
+    "sourceFormat": "glb",
+    "originalSize": 3149896,
+    "draco": {
+      "size": 3045720
+    },
+    "meshoptTransform": {
+      "size": 3062032
+    },
+    "meshoptGltfpack": {
+      "size": 3056548
+    },
+    "geometry": {
+      "originalSize": 104956,
+      "draco": {
+        "size": 20768
+      },
+      "meshoptTransform": {
+        "size": 31348
+      },
+      "meshoptGltfpack": {
+        "size": 26384
+      }
+    }
+  },
+  {
+    "name": "GlassBrokenWindow",
+    "sourceFormat": "glb",
+    "originalSize": 1076708,
+    "draco": {
+      "size": 1045168
+    },
+    "meshoptTransform": {
+      "size": 1052644
+    },
+    "meshoptGltfpack": {
+      "error": "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"
+    },
+    "geometry": {
+      "originalSize": 32436,
+      "draco": {
+        "size": 7136
+      },
+      "meshoptTransform": {
+        "size": 12112
+      },
+      "meshoptGltfpack": {
+        "size": 8340
+      }
+    }
+  },
+  {
+    "name": "GlassHurricaneCandleHolder",
+    "sourceFormat": "glb",
+    "originalSize": 2705236,
+    "draco": {
+      "size": 2619296
+    },
+    "meshoptTransform": {
+      "size": 2632600
+    },
+    "meshoptGltfpack": {
+      "size": 2628824
+    },
+    "geometry": {
+      "originalSize": 84244,
+      "draco": {
+        "size": 15008
+      },
+      "meshoptTransform": {
+        "size": 24300
+      },
+      "meshoptGltfpack": {
+        "size": 18472
+      }
+    }
+  },
+  {
+    "name": "GlassVaseFlowers",
+    "sourceFormat": "glb",
+    "originalSize": 1819788,
+    "draco": {
+      "size": 1678908
+    },
+    "meshoptTransform": {
+      "size": 1693872
+    },
+    "meshoptGltfpack": {
+      "size": 1695732
+    },
+    "geometry": {
+      "originalSize": 147376,
+      "draco": {
+        "size": 33464
+      },
+      "meshoptTransform": {
+        "size": 40252
+      },
+      "meshoptGltfpack": {
+        "size": 33092
+      }
+    }
+  },
+  {
+    "name": "InterpolationTest",
+    "sourceFormat": "glb",
+    "originalSize": 7956,
+    "draco": {
+      "size": 7484
+    },
+    "meshoptTransform": {
+      "size": 9372
+    },
+    "meshoptGltfpack": {
+      "size": 13940
+    },
+    "geometry": {
+      "originalSize": 4376,
+      "draco": {
+        "size": 3908
+      },
+      "meshoptTransform": {
+        "size": 5540
+      },
+      "meshoptGltfpack": {
+        "error": "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"
+      }
+    }
+  },
+  {
+    "name": "IORTestGrid",
+    "sourceFormat": "glb",
+    "originalSize": 2625404,
+    "draco": {
+      "size": 113172
+    },
+    "meshoptTransform": {
+      "size": 101416
+    },
+    "meshoptGltfpack": {
+      "size": 43676
+    },
+    "geometry": {
+      "originalSize": 2623688,
+      "draco": {
+        "size": 111784
+      },
+      "meshoptTransform": {
+        "size": 99308
+      },
+      "meshoptGltfpack": {
+        "size": 41836
+      }
+    }
+  },
+  {
+    "name": "IridescenceAbalone",
+    "sourceFormat": "glb",
+    "originalSize": 9275308,
+    "draco": {
+      "size": 9161208
+    },
+    "meshoptTransform": {
+      "size": 9177008
+    },
+    "meshoptGltfpack": {
+      "size": 9173348
+    },
+    "geometry": {
+      "originalSize": 113464,
+      "draco": {
+        "size": 19388
+      },
+      "meshoptTransform": {
+        "size": 30208
+      },
+      "meshoptGltfpack": {
+        "size": 27120
+      }
+    }
+  },
+  {
+    "name": "IridescenceDielectricSpheres",
+    "sourceFormat": "gltf",
+    "originalSize": 224908,
+    "draco": {
+      "size": 2262140
+    },
+    "meshoptTransform": {
+      "size": 200592
+    },
+    "meshoptGltfpack": {
+      "size": 241028
+    },
+    "geometry": {
+      "originalSize": 181668,
+      "draco": {
+        "size": 2219012
+      },
+      "meshoptTransform": {
+        "size": 156740
+      },
+      "meshoptGltfpack": {
+        "size": 191936
+      }
+    }
+  },
+  {
+    "name": "IridescenceLamp",
+    "sourceFormat": "glb",
+    "originalSize": 4083960,
+    "draco": {
+      "size": 3682120
+    },
+    "meshoptTransform": {
+      "size": 3744280
+    },
+    "meshoptGltfpack": {
+      "size": 3729192
+    },
+    "geometry": {
+      "originalSize": 372804,
+      "draco": {
+        "size": 51248
+      },
+      "meshoptTransform": {
+        "size": 91508
+      },
+      "meshoptGltfpack": {
+        "size": 77556
+      }
+    }
+  },
+  {
+    "name": "IridescenceMetallicSpheres",
+    "sourceFormat": "gltf",
+    "originalSize": 215760,
+    "draco": {
+      "size": 2252992
+    },
+    "meshoptTransform": {
+      "size": 191444
+    },
+    "meshoptGltfpack": {
+      "size": 218204
+    },
+    "geometry": {
+      "originalSize": 171168,
+      "draco": {
+        "size": 2208508
+      },
+      "meshoptTransform": {
+        "size": 146236
+      },
+      "meshoptGltfpack": {
+        "size": 167760
+      }
+    }
+  },
+  {
+    "name": "IridescenceSuzanne",
+    "sourceFormat": "glb",
+    "originalSize": 507172,
+    "draco": {
+      "size": 435004
+    },
+    "meshoptTransform": {
+      "size": 417208
+    },
+    "meshoptGltfpack": {
+      "size": 426244
+    },
+    "geometry": {
+      "originalSize": 105964,
+      "draco": {
+        "size": 41992
+      },
+      "meshoptTransform": {
+        "size": 31468
+      },
+      "meshoptGltfpack": {
+        "size": 20660
+      }
+    }
+  },
+  {
+    "name": "IridescentDishWithOlives",
+    "sourceFormat": "glb",
+    "originalSize": 5742576,
+    "draco": {
+      "size": 4991500
+    },
+    "meshoptTransform": {
+      "size": 5094616
+    },
+    "meshoptGltfpack": {
+      "size": 5065076
+    },
+    "geometry": {
+      "originalSize": 717064,
+      "draco": {
+        "size": 73732
+      },
+      "meshoptTransform": {
+        "size": 140436
+      },
+      "meshoptGltfpack": {
+        "size": 103176
+      }
+    }
+  },
+  {
+    "name": "Lantern",
+    "sourceFormat": "glb",
+    "originalSize": 9564304,
+    "draco": {
+      "size": 9372696
+    },
+    "meshoptTransform": {
+      "size": 9386956
+    },
+    "meshoptGltfpack": {
+      "size": 9375816
+    },
+    "geometry": {
+      "originalSize": 134228,
+      "draco": {
+        "size": 19664
+      },
+      "meshoptTransform": {
+        "size": 36120
+      },
+      "meshoptGltfpack": {
+        "size": 25228
+      }
+    }
+  },
+  {
+    "name": "LightsPunctualLamp",
+    "sourceFormat": "glb",
+    "originalSize": 4339296,
+    "draco": {
+      "size": 4138220
+    },
+    "meshoptTransform": {
+      "size": 4150352
+    },
+    "meshoptGltfpack": {
+      "size": 4141520
+    },
+    "geometry": {
+      "originalSize": 149300,
+      "draco": {
+        "size": 25200
+      },
+      "meshoptTransform": {
+        "size": 44828
+      },
+      "meshoptGltfpack": {
+        "size": 31112
+      }
+    }
+  },
+  {
+    "name": "LightVisibility",
+    "sourceFormat": "glb",
+    "originalSize": 2460,
+    "draco": {
+      "size": 2460
+    },
+    "meshoptTransform": {
+      "size": 3412
+    },
+    "meshoptGltfpack": {
+      "size": 2624
+    },
+    "geometry": {
+      "originalSize": 2304,
+      "draco": {
+        "size": 2300
+      },
+      "meshoptTransform": {
+        "size": 3256
+      },
+      "meshoptGltfpack": {
+        "size": 2624
+      }
+    }
+  },
+  {
+    "name": "MandarinOrange",
+    "sourceFormat": "gltf",
+    "originalSize": 4146764,
+    "draco": {
+      "size": 3034072
+    },
+    "meshoptTransform": {
+      "size": 3155896
+    },
+    "meshoptGltfpack": {
+      "size": 3124888
+    },
+    "geometry": {
+      "originalSize": 1070692,
+      "draco": {
+        "size": 116516
+      },
+      "meshoptTransform": {
+        "size": 203760
+      },
+      "meshoptGltfpack": {
+        "size": 165592
+      }
+    }
+  },
+  {
+    "name": "MaterialsVariantsShoe",
+    "sourceFormat": "glb",
+    "originalSize": 7832440,
+    "draco": {
+      "size": 7207868
+    },
+    "meshoptTransform": {
+      "size": 7273580
+    },
+    "meshoptGltfpack": {
+      "size": 7258180
+    },
+    "geometry": {
+      "originalSize": 598948,
+      "draco": {
+        "size": 65392
+      },
+      "meshoptTransform": {
+        "size": 111924
+      },
+      "meshoptGltfpack": {
+        "size": 96580
+      }
+    }
+  },
+  {
+    "name": "MeshPrimitiveModes",
+    "sourceFormat": "gltf",
+    "originalSize": 2420,
+    "draco": {
+      "size": 4220
+    },
+    "meshoptTransform": {
+      "size": 3764
+    },
+    "meshoptGltfpack": {
+      "size": 2524
+    },
+    "geometry": {
+      "originalSize": 2420,
+      "draco": {
+        "size": 4220
+      },
+      "meshoptTransform": {
+        "size": 3764
+      },
+      "meshoptGltfpack": {
+        "size": 2524
+      }
+    }
+  },
+  {
+    "name": "MetalRoughSpheres",
+    "sourceFormat": "glb",
+    "originalSize": 11220636,
+    "draco": {
+      "size": 906968
+    },
+    "meshoptTransform": {
+      "size": 2134704
+    },
+    "meshoptGltfpack": {
+      "size": 1942456
+    },
+    "geometry": {
+      "originalSize": 9155696,
+      "draco": {
+        "size": 788872
+      },
+      "meshoptTransform": {
+        "size": 1547336
+      },
+      "meshoptGltfpack": {
+        "size": 1628584
+      }
+    }
+  },
+  {
+    "name": "MetalRoughSpheresNoTextures",
+    "sourceFormat": "glb",
+    "originalSize": 292372,
+    "draco": {
+      "size": 2237552
+    },
+    "meshoptTransform": {
+      "size": 110392
+    },
+    "meshoptGltfpack": {
+      "size": 84564
+    },
+    "geometry": {
+      "originalSize": 292372,
+      "draco": {
+        "size": 2237552
+      },
+      "meshoptTransform": {
+        "size": 110392
+      },
+      "meshoptGltfpack": {
+        "size": 84564
+      }
+    }
+  },
+  {
+    "name": "MorphPrimitivesTest",
+    "sourceFormat": "glb",
+    "originalSize": 53584,
+    "draco": {
+      "size": 53000
+    },
+    "meshoptTransform": {
+      "size": 54712
+    },
+    "meshoptGltfpack": {
+      "size": 53396
+    },
+    "geometry": {
+      "originalSize": 3332,
+      "draco": {
+        "size": 2848
+      },
+      "meshoptTransform": {
+        "size": 4052
+      },
+      "meshoptGltfpack": {
+        "size": 2908
+      }
+    }
+  },
+  {
+    "name": "MorphStressTest",
+    "sourceFormat": "glb",
+    "originalSize": 575880,
+    "draco": {
+      "size": 524612
+    },
+    "meshoptTransform": {
+      "size": 238452
+    },
+    "meshoptGltfpack": {
+      "size": 213392
+    },
+    "geometry": {
+      "originalSize": 371136,
+      "draco": {
+        "size": 283680
+      },
+      "meshoptTransform": {
+        "size": 52904
+      },
+      "meshoptGltfpack": {
+        "size": 19600
+      }
+    }
+  },
+  {
+    "name": "MosquitoInAmber",
+    "sourceFormat": "glb",
+    "originalSize": 24228580,
+    "draco": {
+      "size": 23344688
+    },
+    "meshoptTransform": {
+      "size": 23404052
+    },
+    "meshoptGltfpack": {
+      "size": 23354068
+    },
+    "geometry": {
+      "originalSize": 624164,
+      "draco": {
+        "size": 69220
+      },
+      "meshoptTransform": {
+        "size": 149472
+      },
+      "meshoptGltfpack": {
+        "size": 72952
+      }
+    }
+  },
+  {
+    "name": "MultipleScenes",
+    "sourceFormat": "gltf",
+    "originalSize": null,
+    "draco": null,
+    "meshoptTransform": null,
+    "meshoptGltfpack": null,
+    "geometry": {
+      "originalSize": null,
+      "draco": null,
+      "meshoptTransform": null,
+      "meshoptGltfpack": null
+    },
+    "error": "GLB must have 0–1 buffers."
+  },
+  {
+    "name": "MultiUVTest",
+    "sourceFormat": "glb",
+    "originalSize": 42588,
+    "draco": {
+      "size": 41536
+    },
+    "meshoptTransform": {
+      "size": 43148
+    },
+    "meshoptGltfpack": {
+      "size": 42496
+    },
+    "geometry": {
+      "originalSize": 2004,
+      "draco": {
+        "size": 1544
+      },
+      "meshoptTransform": {
+        "size": 2320
+      },
+      "meshoptGltfpack": {
+        "size": 2204
+      }
+    }
+  },
+  {
+    "name": "NegativeScaleTest",
+    "sourceFormat": "glb",
+    "originalSize": 62156,
+    "draco": {
+      "size": 48436
+    },
+    "meshoptTransform": {
+      "size": 47096
+    },
+    "meshoptGltfpack": {
+      "size": 40636
+    },
+    "geometry": {
+      "originalSize": 31804,
+      "draco": {
+        "size": 18512
+      },
+      "meshoptTransform": {
+        "size": 16044
+      },
+      "meshoptGltfpack": {
+        "size": 10464
+      }
+    }
+  },
+  {
+    "name": "NodePerformanceTest",
+    "sourceFormat": "glb",
+    "originalSize": 36604612,
+    "draco": {
+      "size": 15774680
+    },
+    "meshoptTransform": {
+      "size": 29197632
+    },
+    "meshoptGltfpack": {
+      "size": 14476988
+    },
+    "geometry": {
+      "originalSize": 28797032,
+      "draco": {
+        "size": 12230684
+      },
+      "meshoptTransform": {
+        "size": 19699464
+      },
+      "meshoptGltfpack": {
+        "size": 8811772
+      }
+    }
+  },
+  {
+    "name": "NormalTangentMirrorTest",
+    "sourceFormat": "glb",
+    "originalSize": 1566688,
+    "draco": {
+      "size": 1427884
+    },
+    "meshoptTransform": {
+      "size": 1438120
+    },
+    "meshoptGltfpack": {
+      "size": 1434956
+    },
+    "geometry": {
+      "originalSize": 99064,
+      "draco": {
+        "size": 13200
+      },
+      "meshoptTransform": {
+        "size": 23940
+      },
+      "meshoptGltfpack": {
+        "size": 22040
+      }
+    }
+  },
+  {
+    "name": "NormalTangentTest",
+    "sourceFormat": "glb",
+    "originalSize": 1796668,
+    "draco": {
+      "size": 1647036
+    },
+    "meshoptTransform": {
+      "size": 1668796
+    },
+    "meshoptGltfpack": {
+      "size": 1664052
+    },
+    "geometry": {
+      "originalSize": 143400,
+      "draco": {
+        "size": 19448
+      },
+      "meshoptTransform": {
+        "size": 35160
+      },
+      "meshoptGltfpack": {
+        "size": 32556
+      }
+    }
+  },
+  {
+    "name": "OrientationTest",
+    "sourceFormat": "glb",
+    "originalSize": 36772,
+    "draco": {
+      "size": 13204
+    },
+    "meshoptTransform": {
+      "size": 24632
+    },
+    "meshoptGltfpack": {
+      "size": 11056
+    },
+    "geometry": {
+      "originalSize": 36772,
+      "draco": {
+        "size": 13204
+      },
+      "meshoptTransform": {
+        "size": 24632
+      },
+      "meshoptGltfpack": {
+        "size": 11056
+      }
+    }
+  },
+  {
+    "name": "PlaysetLightTest",
+    "sourceFormat": "glb",
+    "originalSize": 16433628,
+    "draco": {
+      "size": 13207824
+    },
+    "meshoptTransform": {
+      "size": 13741276
+    },
+    "meshoptGltfpack": {
+      "size": 13561136
+    },
+    "geometry": {
+      "originalSize": 2923868,
+      "draco": {
+        "size": 298352
+      },
+      "meshoptTransform": {
+        "size": 695076
+      },
+      "meshoptGltfpack": {
+        "size": 495496
+      }
+    }
+  },
+  {
+    "name": "PointLightIntensityTest",
+    "sourceFormat": "glb",
+    "originalSize": 29876,
+    "draco": {
+      "size": 22388
+    },
+    "meshoptTransform": {
+      "size": 25656
+    },
+    "meshoptGltfpack": {
+      "size": 23588
+    },
+    "geometry": {
+      "originalSize": 13372,
+      "draco": {
+        "size": 6236
+      },
+      "meshoptTransform": {
+        "size": 8904
+      },
+      "meshoptGltfpack": {
+        "size": 7204
+      }
+    }
+  },
+  {
+    "name": "PotOfCoals",
+    "sourceFormat": "glb",
+    "originalSize": 4695536,
+    "draco": {
+      "size": 2792332
+    },
+    "meshoptTransform": {
+      "size": 3276756
+    },
+    "meshoptGltfpack": {
+      "size": 2823560
+    },
+    "geometry": {
+      "originalSize": 1532896,
+      "draco": {
+        "size": 54036
+      },
+      "meshoptTransform": {
+        "size": 364372
+      },
+      "meshoptGltfpack": {
+        "size": 74088
+      }
+    }
+  },
+  {
+    "name": "PotOfCoalsAnimationPointer",
+    "sourceFormat": "glb",
+    "originalSize": 6325728,
+    "draco": {
+      "size": 4413652
+    },
+    "meshoptTransform": {
+      "size": 4902060
+    },
+    "meshoptGltfpack": {
+      "size": 4443788
+    },
+    "geometry": {
+      "originalSize": 1541948,
+      "draco": {
+        "size": 56156
+      },
+      "meshoptTransform": {
+        "size": 368568
+      },
+      "meshoptGltfpack": {
+        "size": 75316
+      }
+    }
+  },
+  {
+    "name": "PrimitiveModeNormalsTest",
+    "sourceFormat": "gltf",
+    "originalSize": null,
+    "draco": null,
+    "meshoptTransform": null,
+    "meshoptGltfpack": null,
+    "geometry": {
+      "originalSize": null,
+      "draco": null,
+      "meshoptTransform": null,
+      "meshoptGltfpack": null
+    },
+    "error": "GLB must have 0–1 buffers."
+  },
+  {
+    "name": "RecursiveSkeletons",
+    "sourceFormat": "glb",
+    "originalSize": 449036,
+    "draco": {
+      "size": 447428
+    },
+    "meshoptTransform": {
+      "size": 151284
+    },
+    "meshoptGltfpack": {
+      "size": 301988
+    },
+    "geometry": {
+      "originalSize": 357884,
+      "draco": {
+        "size": 356276
+      },
+      "meshoptTransform": {
+        "size": 301028
+      },
+      "meshoptGltfpack": {
+        "size": 84840
+      }
+    }
+  },
+  {
+    "name": "RiggedFigure",
+    "sourceFormat": "glb",
+    "originalSize": 40032,
+    "draco": {
+      "size": 23124
+    },
+    "meshoptTransform": {
+      "size": 25588
+    },
+    "meshoptGltfpack": {
+      "size": 13568
+    },
+    "geometry": {
+      "originalSize": 34104,
+      "draco": {
+        "size": 17196
+      },
+      "meshoptTransform": {
+        "size": 22004
+      },
+      "meshoptGltfpack": {
+        "size": 10928
+      }
+    }
+  },
+  {
+    "name": "RiggedSimple",
+    "sourceFormat": "glb",
+    "originalSize": 13712,
+    "draco": {
+      "size": 5884
+    },
+    "meshoptTransform": {
+      "size": 6780
+    },
+    "meshoptGltfpack": {
+      "error": "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"
+    },
+    "geometry": {
+      "originalSize": 13372,
+      "draco": {
+        "size": 5540
+      },
+      "meshoptTransform": {
+        "size": 6440
+      },
+      "meshoptGltfpack": {
+        "size": 4672
+      }
+    }
+  },
+  {
+    "name": "ScatteringSkull",
+    "sourceFormat": "glb",
+    "originalSize": 8958760,
+    "draco": {
+      "size": 2830856
+    },
+    "meshoptTransform": {
+      "size": 3127040
+    },
+    "meshoptGltfpack": {
+      "size": 2899896
+    },
+    "geometry": {
+      "originalSize": 4617596,
+      "draco": {
+        "size": 419180
+      },
+      "meshoptTransform": {
+        "size": 763848
+      },
+      "meshoptGltfpack": {
+        "size": 707448
+      }
+    }
+  },
+  {
+    "name": "SciFiHelmet",
+    "sourceFormat": "gltf",
+    "originalSize": 30284464,
+    "draco": {
+      "size": 26856640
+    },
+    "meshoptTransform": {
+      "size": 27420376
+    },
+    "meshoptGltfpack": {
+      "size": 27309668
+    },
+    "geometry": {
+      "originalSize": 1963020,
+      "draco": {
+        "size": 73256
+      },
+      "meshoptTransform": {
+        "size": 496996
+      },
+      "meshoptGltfpack": {
+        "size": 100704
+      }
+    }
+  },
+  {
+    "name": "SheenChair",
+    "sourceFormat": "glb",
+    "originalSize": 4125664,
+    "draco": {
+      "size": 3133240
+    },
+    "meshoptTransform": {
+      "size": 3341872
+    },
+    "meshoptGltfpack": {
+      "size": 3234472
+    },
+    "geometry": {
+      "originalSize": 783092,
+      "draco": {
+        "size": 105804
+      },
+      "meshoptTransform": {
+        "size": 189432
+      },
+      "meshoptGltfpack": {
+        "size": 163264
+      }
+    }
+  },
+  {
+    "name": "SheenCloth",
+    "sourceFormat": "gltf",
+    "originalSize": 4176332,
+    "draco": {
+      "size": 1123796
+    },
+    "meshoptTransform": {
+      "size": 1336692
+    },
+    "meshoptGltfpack": {
+      "size": 1303880
+    },
+    "geometry": {
+      "originalSize": 2086412,
+      "draco": {
+        "size": 240160
+      },
+      "meshoptTransform": {
+        "size": 450664
+      },
+      "meshoptGltfpack": {
+        "size": 427916
+      }
+    }
+  },
+  {
+    "name": "SheenTestGrid",
+    "sourceFormat": "glb",
+    "originalSize": 1839036,
+    "draco": {
+      "size": 84016
+    },
+    "meshoptTransform": {
+      "size": 61104
+    },
+    "meshoptGltfpack": {
+      "size": 24040
+    },
+    "geometry": {
+      "originalSize": 1837844,
+      "draco": {
+        "size": 82840
+      },
+      "meshoptTransform": {
+        "size": 59640
+      },
+      "meshoptGltfpack": {
+        "size": 22260
+      }
+    }
+  },
+  {
+    "name": "SheenWoodLeatherSofa",
+    "sourceFormat": "glb",
+    "originalSize": 10105264,
+    "draco": {
+      "size": 3748536
+    },
+    "meshoptTransform": {
+      "size": 5407600
+    },
+    "meshoptGltfpack": {
+      "size": 3887536
+    },
+    "geometry": {
+      "originalSize": 4993924,
+      "draco": {
+        "size": 152816
+      },
+      "meshoptTransform": {
+        "size": 1017256
+      },
+      "meshoptGltfpack": {
+        "size": 231816
+      }
+    }
+  },
+  {
+    "name": "SimpleInstancing",
+    "sourceFormat": "glb",
+    "originalSize": 6856,
+    "draco": {
+      "size": 6272
+    },
+    "meshoptTransform": {
+      "size": 9504
+    },
+    "meshoptGltfpack": {
+      "size": 4168
+    },
+    "geometry": {
+      "originalSize": 6856,
+      "draco": {
+        "size": 6272
+      },
+      "meshoptTransform": {
+        "size": 9504
+      },
+      "meshoptGltfpack": {
+        "size": 4168
+      }
+    }
+  },
+  {
+    "name": "SimpleMaterial",
+    "sourceFormat": "gltf",
+    "originalSize": 780,
+    "draco": {
+      "size": 852
+    },
+    "meshoptTransform": {
+      "size": 1400
+    },
+    "meshoptGltfpack": {
+      "size": 1384
+    },
+    "geometry": {
+      "originalSize": 780,
+      "draco": {
+        "size": 852
+      },
+      "meshoptTransform": {
+        "size": 1400
+      },
+      "meshoptGltfpack": {
+        "size": 1384
+      }
+    }
+  },
+  {
+    "name": "SimpleMeshes",
+    "sourceFormat": "gltf",
+    "originalSize": 808,
+    "draco": {
+      "size": 868
+    },
+    "meshoptTransform": {
+      "size": 1700
+    },
+    "meshoptGltfpack": {
+      "size": 1752
+    },
+    "geometry": {
+      "originalSize": 808,
+      "draco": {
+        "size": 868
+      },
+      "meshoptTransform": {
+        "size": 1700
+      },
+      "meshoptGltfpack": {
+        "size": 1752
+      }
+    }
+  },
+  {
+    "name": "SimpleMorph",
+    "sourceFormat": "gltf",
+    "originalSize": null,
+    "draco": null,
+    "meshoptTransform": null,
+    "meshoptGltfpack": null,
+    "geometry": {
+      "originalSize": null,
+      "draco": null,
+      "meshoptTransform": null,
+      "meshoptGltfpack": null
+    },
+    "error": "GLB must have 0–1 buffers."
+  },
+  {
+    "name": "SimpleSkin",
+    "sourceFormat": "gltf",
+    "originalSize": null,
+    "draco": null,
+    "meshoptTransform": null,
+    "meshoptGltfpack": null,
+    "geometry": {
+      "originalSize": null,
+      "draco": null,
+      "meshoptTransform": null,
+      "meshoptGltfpack": null
+    },
+    "error": "GLB must have 0–1 buffers."
+  },
+  {
+    "name": "SimpleSparseAccessor",
+    "sourceFormat": "gltf",
+    "originalSize": 964,
+    "draco": {
+      "size": 1076
+    },
+    "meshoptTransform": {
+      "size": 1312
+    },
+    "meshoptGltfpack": {
+      "size": 1288
+    },
+    "geometry": {
+      "originalSize": 964,
+      "draco": {
+        "size": 1076
+      },
+      "meshoptTransform": {
+        "size": 1312
+      },
+      "meshoptGltfpack": {
+        "size": 1288
+      }
+    }
+  },
+  {
+    "name": "SimpleTexture",
+    "sourceFormat": "gltf",
+    "originalSize": 4348,
+    "draco": {
+      "size": 4404
+    },
+    "meshoptTransform": {
+      "size": 5200
+    },
+    "meshoptGltfpack": {
+      "size": 5280
+    },
+    "geometry": {
+      "originalSize": 740,
+      "draco": {
+        "size": 792
+      },
+      "meshoptTransform": {
+        "size": 1344
+      },
+      "meshoptGltfpack": {
+        "size": 1308
+      }
+    }
+  },
+  {
+    "name": "SpecGlossVsMetalRough",
+    "sourceFormat": "glb",
+    "originalSize": 9984212,
+    "draco": {
+      "size": 9880320
+    },
+    "meshoptTransform": {
+      "size": 9869660
+    },
+    "meshoptGltfpack": {
+      "size": 9866048
+    },
+    "geometry": {
+      "originalSize": 91812,
+      "draco": {
+        "size": 28448
+      },
+      "meshoptTransform": {
+        "size": 26152
+      },
+      "meshoptGltfpack": {
+        "size": 20620
+      }
+    }
+  },
+  {
+    "name": "SpecularSilkPouf",
+    "sourceFormat": "glb",
+    "originalSize": 4632456,
+    "draco": {
+      "size": 2558272
+    },
+    "meshoptTransform": {
+      "size": 2733084
+    },
+    "meshoptGltfpack": {
+      "size": 2698532
+    },
+    "geometry": {
+      "originalSize": 1980940,
+      "draco": {
+        "size": 230012
+      },
+      "meshoptTransform": {
+        "size": 346796
+      },
+      "meshoptGltfpack": {
+        "size": 320448
+      }
+    }
+  },
+  {
+    "name": "SpecularTest",
+    "sourceFormat": "glb",
+    "originalSize": 223504,
+    "draco": {
+      "size": 174588
+    },
+    "meshoptTransform": {
+      "size": 93840
+    },
+    "meshoptGltfpack": {
+      "size": 85972
+    },
+    "geometry": {
+      "originalSize": 161708,
+      "draco": {
+        "size": 136628
+      },
+      "meshoptTransform": {
+        "size": 51096
+      },
+      "meshoptGltfpack": {
+        "size": 41308
+      }
+    }
+  },
+  {
+    "name": "Sponza",
+    "sourceFormat": "gltf",
+    "originalSize": 52600308,
+    "draco": {
+      "size": 44781316
+    },
+    "meshoptTransform": {
+      "size": 45156384
+    },
+    "meshoptGltfpack": {
+      "size": 44966404
+    },
+    "geometry": {
+      "originalSize": 5503728,
+      "draco": {
+        "size": 869184
+      },
+      "meshoptTransform": {
+        "size": 1267724
+      },
+      "meshoptGltfpack": {
+        "size": 1102220
+      }
+    }
+  },
+  {
+    "name": "StainedGlassLamp",
+    "sourceFormat": "gltf",
+    "originalSize": 35109288,
+    "draco": {
+      "size": 33436340
+    },
+    "meshoptTransform": {
+      "size": 33798104
+    },
+    "meshoptGltfpack": {
+      "size": 33593640
+    },
+    "geometry": {
+      "originalSize": 1446856,
+      "draco": {
+        "size": 148252
+      },
+      "meshoptTransform": {
+        "size": 340000
+      },
+      "meshoptGltfpack": {
+        "size": 270488
+      }
+    }
+  },
+  {
+    "name": "SunglassesKhronos",
+    "sourceFormat": "glb",
+    "originalSize": 369072,
+    "draco": {
+      "size": 129928
+    },
+    "meshoptTransform": {
+      "size": 158492
+    },
+    "meshoptGltfpack": {
+      "size": 145220
+    },
+    "geometry": {
+      "originalSize": 266296,
+      "draco": {
+        "size": 45020
+      },
+      "meshoptTransform": {
+        "size": 73096
+      },
+      "meshoptGltfpack": {
+        "size": 59804
+      }
+    }
+  },
+  {
+    "name": "Suzanne",
+    "sourceFormat": "gltf",
+    "originalSize": 1783592,
+    "draco": {
+      "size": 1230860
+    },
+    "meshoptTransform": {
+      "size": 1327096
+    },
+    "meshoptGltfpack": {
+      "size": 1215508
+    },
+    "geometry": {
+      "originalSize": 307940,
+      "draco": {
+        "size": 13812
+      },
+      "meshoptTransform": {
+        "size": 86372
+      },
+      "meshoptGltfpack": {
+        "size": 18816
+      }
+    }
+  },
+  {
+    "name": "TextureCoordinateTest",
+    "sourceFormat": "glb",
+    "originalSize": 12932,
+    "draco": {
+      "size": 12928
+    },
+    "meshoptTransform": {
+      "size": 15032
+    },
+    "meshoptGltfpack": {
+      "size": 12672
+    },
+    "geometry": {
+      "originalSize": 4712,
+      "draco": {
+        "size": 4700
+      },
+      "meshoptTransform": {
+        "size": 5772
+      },
+      "meshoptGltfpack": {
+        "error": "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"
+      }
+    }
+  },
+  {
+    "name": "TextureEncodingTest",
+    "sourceFormat": "glb",
+    "originalSize": 21996,
+    "draco": {
+      "size": 34724
+    },
+    "meshoptTransform": {
+      "size": 18096
+    },
+    "meshoptGltfpack": {
+      "size": 21180
+    },
+    "geometry": {
+      "originalSize": 10596,
+      "draco": {
+        "size": 22964
+      },
+      "meshoptTransform": {
+        "size": 6820
+      },
+      "meshoptGltfpack": {
+        "size": 6332
+      }
+    }
+  },
+  {
+    "name": "TextureLinearInterpolationTest",
+    "sourceFormat": "glb",
+    "originalSize": 13696,
+    "draco": {
+      "size": 8012
+    },
+    "meshoptTransform": {
+      "size": 8780
+    },
+    "meshoptGltfpack": {
+      "error": "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"
+    },
+    "geometry": {
+      "originalSize": 8516,
+      "draco": {
+        "size": 4520
+      },
+      "meshoptTransform": {
+        "size": 4788
+      },
+      "meshoptGltfpack": {
+        "size": 3948
+      }
+    }
+  },
+  {
+    "name": "TextureSettingsTest",
+    "sourceFormat": "glb",
+    "originalSize": 41424,
+    "draco": {
+      "size": 38664
+    },
+    "meshoptTransform": {
+      "size": 41484
+    },
+    "meshoptGltfpack": {
+      "size": 37648
+    },
+    "geometry": {
+      "originalSize": 11340,
+      "draco": {
+        "size": 9036
+      },
+      "meshoptTransform": {
+        "size": 9304
+      },
+      "meshoptGltfpack": {
+        "size": 3452
+      }
+    }
+  },
+  {
+    "name": "TextureTransformMultiTest",
+    "sourceFormat": "glb",
+    "originalSize": 388288,
+    "draco": {
+      "size": 337664
+    },
+    "meshoptTransform": {
+      "size": 320092
+    },
+    "meshoptGltfpack": {
+      "size": 324672
+    },
+    "geometry": {
+      "originalSize": 54216,
+      "draco": {
+        "size": 35552
+      },
+      "meshoptTransform": {
+        "size": 22824
+      },
+      "meshoptGltfpack": {
+        "size": 23260
+      }
+    }
+  },
+  {
+    "name": "TextureTransformTest",
+    "sourceFormat": "gltf",
+    "originalSize": 26396,
+    "draco": {
+      "size": 30168
+    },
+    "meshoptTransform": {
+      "size": 27512
+    },
+    "meshoptGltfpack": {
+      "size": 28644
+    },
+    "geometry": {
+      "originalSize": 3288,
+      "draco": {
+        "size": 6212
+      },
+      "meshoptTransform": {
+        "size": 3968
+      },
+      "meshoptGltfpack": {
+        "error": "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"
+      }
+    }
+  },
+  {
+    "name": "ToyCar",
+    "sourceFormat": "glb",
+    "originalSize": 5421960,
+    "draco": {
+      "size": 2139552
+    },
+    "meshoptTransform": {
+      "size": 2533128
+    },
+    "meshoptGltfpack": {
+      "size": 2397944
+    },
+    "geometry": {
+      "originalSize": 3050216,
+      "draco": {
+        "size": 297556
+      },
+      "meshoptTransform": {
+        "size": 581708
+      },
+      "meshoptGltfpack": {
+        "size": 441888
+      }
+    }
+  },
+  {
+    "name": "TransmissionOrderTest",
+    "sourceFormat": "glb",
+    "originalSize": 2311808,
+    "draco": {
+      "size": 128920
+    },
+    "meshoptTransform": {
+      "size": 517908
+    },
+    "meshoptGltfpack": {
+      "size": 215944
+    },
+    "geometry": {
+      "originalSize": 1798004,
+      "draco": {
+        "size": 96356
+      },
+      "meshoptTransform": {
+        "size": 309064
+      },
+      "meshoptGltfpack": {
+        "size": 153508
+      }
+    }
+  },
+  {
+    "name": "TransmissionRoughnessTest",
+    "sourceFormat": "glb",
+    "originalSize": 393544,
+    "draco": {
+      "size": 190572
+    },
+    "meshoptTransform": {
+      "size": 133460
+    },
+    "meshoptGltfpack": {
+      "size": 121536
+    },
+    "geometry": {
+      "originalSize": 273940,
+      "draco": {
+        "size": 127932
+      },
+      "meshoptTransform": {
+        "size": 58364
+      },
+      "meshoptGltfpack": {
+        "size": 50452
+      }
+    }
+  },
+  {
+    "name": "TransmissionTest",
+    "sourceFormat": "glb",
+    "originalSize": 1472632,
+    "draco": {
+      "size": 340844
+    },
+    "meshoptTransform": {
+      "size": 291700
+    },
+    "meshoptGltfpack": {
+      "size": 302036
+    },
+    "geometry": {
+      "originalSize": 1247780,
+      "draco": {
+        "size": 290264
+      },
+      "meshoptTransform": {
+        "size": 201020
+      },
+      "meshoptGltfpack": {
+        "size": 196312
+      }
+    }
+  },
+  {
+    "name": "TransmissionThinwallTestGrid",
+    "sourceFormat": "glb",
+    "originalSize": 1187896,
+    "draco": {
+      "size": 55124
+    },
+    "meshoptTransform": {
+      "size": 56484
+    },
+    "meshoptGltfpack": {
+      "size": 19648
+    },
+    "geometry": {
+      "originalSize": 1186704,
+      "draco": {
+        "size": 53944
+      },
+      "meshoptTransform": {
+        "size": 55020
+      },
+      "meshoptGltfpack": {
+        "size": 18328
+      }
+    }
+  },
+  {
+    "name": "Triangle",
+    "sourceFormat": "gltf",
+    "originalSize": 648,
+    "draco": {
+      "size": 720
+    },
+    "meshoptTransform": {
+      "size": 1264
+    },
+    "meshoptGltfpack": {
+      "size": 1232
+    },
+    "geometry": {
+      "originalSize": 648,
+      "draco": {
+        "size": 720
+      },
+      "meshoptTransform": {
+        "size": 1264
+      },
+      "meshoptGltfpack": {
+        "size": 1232
+      }
+    }
+  },
+  {
+    "name": "TriangleWithoutIndices",
+    "sourceFormat": "gltf",
+    "originalSize": 492,
+    "draco": {
+      "size": 720
+    },
+    "meshoptTransform": {
+      "size": 948
+    },
+    "meshoptGltfpack": {
+      "size": 1232
+    },
+    "geometry": {
+      "originalSize": 492,
+      "draco": {
+        "size": 720
+      },
+      "meshoptTransform": {
+        "size": 948
+      },
+      "meshoptGltfpack": {
+        "size": 1232
+      }
+    }
+  },
+  {
+    "name": "TwoSidedPlane",
+    "sourceFormat": "gltf",
+    "originalSize": 85312,
+    "draco": {
+      "size": 85216
+    },
+    "meshoptTransform": {
+      "size": 86488
+    },
+    "meshoptGltfpack": {
+      "size": 86796
+    },
+    "geometry": {
+      "originalSize": 1000,
+      "draco": {
+        "size": 976
+      },
+      "meshoptTransform": {
+        "size": 1740
+      },
+      "meshoptGltfpack": {
+        "size": 1712
+      }
+    }
+  },
+  {
+    "name": "Unicode❤♻Test",
+    "sourceFormat": "glb",
+    "originalSize": 5492,
+    "draco": {
+      "size": 5512
+    },
+    "meshoptTransform": {
+      "size": 6580
+    },
+    "meshoptGltfpack": {
+      "size": 6560
+    },
+    "geometry": {
+      "originalSize": 948,
+      "draco": {
+        "size": 964
+      },
+      "meshoptTransform": {
+        "size": 1772
+      },
+      "meshoptGltfpack": {
+        "size": 1712
+      }
+    }
+  },
+  {
+    "name": "UnlitTest",
+    "sourceFormat": "glb",
+    "originalSize": 4028,
+    "draco": {
+      "size": 2420
+    },
+    "meshoptTransform": {
+      "size": 2976
+    },
+    "meshoptGltfpack": {
+      "size": 2004
+    },
+    "geometry": {
+      "originalSize": 2776,
+      "draco": {
+        "size": 2020
+      },
+      "meshoptTransform": {
+        "size": 2496
+      },
+      "meshoptGltfpack": {
+        "size": 2004
+      }
+    }
+  },
+  {
+    "name": "VertexColorTest",
+    "sourceFormat": "glb",
+    "originalSize": 25456,
+    "draco": {
+      "size": 22064
+    },
+    "meshoptTransform": {
+      "size": 24620
+    },
+    "meshoptGltfpack": {
+      "size": 22616
+    },
+    "geometry": {
+      "originalSize": 4656,
+      "draco": {
+        "size": 2620
+      },
+      "meshoptTransform": {
+        "size": 4156
+      },
+      "meshoptGltfpack": {
+        "size": 3016
+      }
+    }
+  },
+  {
+    "name": "VirtualCity",
+    "sourceFormat": "glb",
+    "originalSize": 2735328,
+    "draco": {
+      "size": 2170412
+    },
+    "meshoptTransform": {
+      "size": 1427872
+    },
+    "meshoptGltfpack": {
+      "size": 1208676
+    },
+    "geometry": {
+      "originalSize": 1667400,
+      "draco": {
+        "size": 1213108
+      },
+      "meshoptTransform": {
+        "size": 509772
+      },
+      "meshoptGltfpack": {
+        "size": 78128
+      }
+    }
+  },
+  {
+    "name": "WaterBottle",
+    "sourceFormat": "glb",
+    "originalSize": 8966824,
+    "draco": {
+      "size": 8840024
+    },
+    "meshoptTransform": {
+      "size": 8851608
+    },
+    "meshoptGltfpack": {
+      "size": 8849080
+    },
+    "geometry": {
+      "originalSize": 89228,
+      "draco": {
+        "size": 13340
+      },
+      "meshoptTransform": {
+        "size": 23364
+      },
+      "meshoptGltfpack": {
+        "size": 18952
+      }
+    }
+  },
+  {
+    "name": "XmpMetadataRoundedCube",
+    "sourceFormat": "glb",
+    "originalSize": 105936,
+    "draco": {
+      "size": 7192
+    },
+    "meshoptTransform": {
+      "size": 27176
+    },
+    "meshoptGltfpack": {
+      "size": 9304
+    },
+    "geometry": {
+      "originalSize": 105936,
+      "draco": {
+        "size": 7192
+      },
+      "meshoptTransform": {
+        "size": 27176
+      },
+      "meshoptGltfpack": {
+        "size": 9304
+      }
+    }
+  }
+]

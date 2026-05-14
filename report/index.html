@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>glTF Compression Benchmark</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0; padding: 24px; background: #f0f2f5; color: #1a1a2e;
+    line-height: 1.5;
+  }
+  .container { max-width: 1600px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  .subtitle { color: #666; margin: 0 0 24px; font-size: 14px; }
+  .grid { display: grid; gap: 20px; }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: #fff; border-radius: 12px; padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .card h2 { margin: 0 0 16px; font-size: 16px; color: #444; font-weight: 600; }
+  .stat-value { font-size: 32px; font-weight: 700; }
+  .stat-label { font-size: 13px; color: #888; margin-top: 4px; }
+  .stat-detail { font-size: 12px; color: #aaa; margin-top: 2px; }
+  .color-draco { color: #4285F4; }
+  .color-meshopt-t { color: #34A853; }
+  .color-meshopt-g { color: #F59E0B; }
+  .chart-container { position: relative; width: 100%; }
+  .chart-container canvas { width: 100% !important; }
+
+  /* Tabs */
+  .tabs {
+    display: inline-flex; background: #e4e7eb; border-radius: 10px; padding: 3px;
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    padding: 8px 20px; border: none; border-radius: 8px; cursor: pointer;
+    font-size: 14px; font-weight: 600; background: transparent; color: #555;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { background: #fff; color: #1a1a2e; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .tab-btn:hover:not(.active) { color: #1a1a2e; }
+
+  /* Table */
+  .table-controls { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .search-input {
+    padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px;
+    font-size: 14px; width: 260px; outline: none;
+  }
+  .search-input:focus { border-color: #4285F4; box-shadow: 0 0 0 3px rgba(66,133,244,0.15); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    position: sticky; top: 0; background: #f8f9fa;
+    padding: 10px 12px; text-align: right; border-bottom: 2px solid #e0e0e0;
+    cursor: pointer; user-select: none; white-space: nowrap; font-weight: 600;
+  }
+  thead th:first-child { text-align: left; }
+  thead th:hover { background: #eef1f5; }
+  thead th .sort-arrow { font-size: 10px; margin-left: 4px; opacity: 0.4; }
+  thead th.sorted .sort-arrow { opacity: 1; }
+  tbody td {
+    padding: 8px 12px; text-align: right; border-bottom: 1px solid #f0f0f0;
+    white-space: nowrap;
+  }
+  tbody td:first-child { text-align: left; font-weight: 500; }
+  tbody tr:hover { background: #f8f9fb; }
+  .best-cell { background: #e8f5e9; font-weight: 600; }
+  .error-cell { color: #d32f2f; font-size: 11px; }
+  .negative { color: #d32f2f; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600; color: #fff;
+  }
+  .badge-draco { background: #4285F4; }
+  .badge-meshopt-t { background: #34A853; }
+  .badge-meshopt-g { background: #F59E0B; }
+  .badge-tie { background: #999; }
+
+  .methodology { font-size: 13px; color: #666; }
+  .methodology h3 { font-size: 14px; color: #444; margin: 12px 0 4px; }
+  .methodology ul { margin: 4px 0; padding-left: 20px; }
+  .section-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: #999; margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>glTF Compression Benchmark</h1>
+  <p class="subtitle">
+    Comparing Draco &amp; Meshopt compression across 146 glTF Sample Assets &bull;
+    Generated 2026-05-14
+  </p>
+
+  <!-- View toggle -->
+  <div class="tabs">
+    <button class="tab-btn active" data-view="total">Total File Size</button>
+    <button class="tab-btn" data-view="geometry">Geometry Only</button>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="grid grid-4" id="summaryCards"></div>
+
+  <!-- Charts -->
+  <div class="grid grid-2" style="margin-top: 20px">
+    <div class="card">
+      <h2>Compression Savings Distribution</h2>
+      <div class="chart-container"><canvas id="savingsChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Best Method Per Model</h2>
+      <div class="chart-container" style="max-width:360px;margin:0 auto"><canvas id="winsChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 20px">
+    <h2 id="topChartTitle">Top 30 Models by Original Size</h2>
+    <div class="chart-container" style="height:600px"><canvas id="topModelsChart"></canvas></div>
+  </div>
+
+  <!-- Table -->
+  <div class="card" style="margin-top: 20px">
+    <h2>All Results</h2>
+    <div class="table-controls">
+      <input type="text" class="search-input" id="search" placeholder="Search models...">
+      <span style="color:#888;font-size:13px" id="rowCount"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Methodology -->
+  <div class="card methodology" style="margin-top: 20px">
+    <h2>Methodology</h2>
+    <div class="methodology">
+      <h3>Baseline</h3>
+      <p>Each model is loaded from the glTF Sample Assets repository and re-packed as an uncompressed .glb file. This normalized size is the baseline for all comparisons.</p>
+      <h3>Two Measurement Modes</h3>
+      <ul>
+        <li><strong>Total File Size</strong> &mdash; Full .glb including textures, animations, and all embedded data.</li>
+        <li><strong>Geometry Only</strong> &mdash; Textures and animations are stripped before measurement. This isolates the actual mesh compression efficiency without texture data diluting the results.</li>
+      </ul>
+      <h3>Compression Methods</h3>
+      <ul>
+        <li><strong>Draco</strong> (KHR_draco_mesh_compression) &mdash; via gltf-transform, edgebreaker method, default quantization</li>
+        <li><strong>Meshopt (gltf-transform)</strong> (EXT_meshopt_compression) &mdash; via gltf-transform meshopt function, includes quantization + reorder</li>
+        <li><strong>Meshopt (gltfpack)</strong> (EXT_meshopt_compression) &mdash; via gltfpack -cc, includes mesh optimization + quantization + compression</li>
+      </ul>
+      <h3>Notes</h3>
+      <ul>
+        <li>Savings percentage = (1 &minus; compressed/original) &times; 100. Negative means the file grew.</li>
+        <li>Some models have no mesh geometry (e.g., extension test scenes) &mdash; compression may have little or no effect.</li>
+        <li>gltfpack applies additional mesh optimizations (vertex cache, overdraw) beyond compression, which may affect results.</li>
+        <li>In "Total" mode, texture data is included in file sizes but not compressed differently by these mesh compression methods, so savings appear lower for texture-heavy models.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"name":"Sponza","originalSize":52600308,"draco":44781316,"dracoError":null,"meshoptT":45156384,"meshoptTError":null,"meshoptG":44966404,"meshoptGError":null,"geoOriginal":5503728,"geoDraco":869184,"geoDracoError":null,"geoMeshoptT":1267724,"geoMeshoptTError":null,"geoMeshoptG":1102220,"geoMeshoptGError":null},{"name":"FlightHelmet","originalSize":48382996,"draco":45695492,"dracoError":null,"meshoptT":45869104,"meshoptTError":null,"meshoptG":45774464,"meshoptGError":null,"geoOriginal":1902656,"geoDraco":263920,"geoDracoError":null,"geoMeshoptT":465400,"geoMeshoptTError":null,"geoMeshoptG":367884,"geoMeshoptGError":null},{"name":"ABeautifulGame","originalSize":42970672,"draco":21080296,"dracoError":null,"meshoptT":21361132,"meshoptTError":null,"meshoptG":20575292,"meshoptGError":null,"geoOriginal":14022844,"geoDraco":1140168,"geoDracoError":null,"geoMeshoptT":1513788,"geoMeshoptTError":null,"geoMeshoptG":985728,"geoMeshoptGError":null},{"name":"NodePerformanceTest","originalSize":36604612,"draco":15774680,"dracoError":null,"meshoptT":29197632,"meshoptTError":null,"meshoptG":14476988,"meshoptGError":null,"geoOriginal":28797032,"geoDraco":12230684,"geoDracoError":null,"geoMeshoptT":19699464,"geoMeshoptTError":null,"geoMeshoptG":8811772,"geoMeshoptGError":null},{"name":"StainedGlassLamp","originalSize":35109288,"draco":33436340,"dracoError":null,"meshoptT":33798104,"meshoptTError":null,"meshoptG":33593640,"meshoptGError":null,"geoOriginal":1446856,"geoDraco":148252,"geoDracoError":null,"geoMeshoptT":340000,"geoMeshoptTError":null,"geoMeshoptG":270488,"geoMeshoptGError":null},{"name":"SciFiHelmet","originalSize":30284464,"draco":26856640,"dracoError":null,"meshoptT":27420376,"meshoptTError":null,"meshoptG":27309668,"meshoptGError":null,"geoOriginal":1963020,"geoDraco":73256,"geoDracoError":null,"geoMeshoptT":496996,"geoMeshoptTError":null,"geoMeshoptG":100704,"geoMeshoptGError":null},{"name":"MosquitoInAmber","originalSize":24228580,"draco":23344688,"dracoError":null,"meshoptT":23404052,"meshoptTError":null,"meshoptG":23354068,"meshoptGError":null,"geoOriginal":624164,"geoDraco":69220,"geoDracoError":null,"geoMeshoptT":149472,"geoMeshoptTError":null,"geoMeshoptG":72952,"geoMeshoptGError":null},{"name":"AntiqueCamera","originalSize":17539892,"draco":16833344,"dracoError":null,"meshoptT":16941312,"meshoptTError":null,"meshoptG":16906140,"meshoptGError":null,"geoOriginal":630508,"geoDraco":66900,"geoDracoError":null,"geoMeshoptT":140248,"geoMeshoptTError":null,"geoMeshoptG":112664,"geoMeshoptGError":null},{"name":"PlaysetLightTest","originalSize":16433628,"draco":13207824,"dracoError":null,"meshoptT":13741276,"meshoptTError":null,"meshoptG":13561136,"meshoptGError":null,"geoOriginal":2923868,"geoDraco":298352,"geoDracoError":null,"geoMeshoptT":695076,"geoMeshoptTError":null,"geoMeshoptG":495496,"geoMeshoptGError":null},{"name":"Corset","originalSize":13491468,"draco":12952108,"dracoError":null,"meshoptT":12976680,"meshoptTError":null,"meshoptG":12961540,"meshoptGError":null,"geoOriginal":387008,"geoDraco":57600,"geoDracoError":null,"geoMeshoptT":93772,"geoMeshoptTError":null,"geoMeshoptG":77284,"geoMeshoptGError":null},{"name":"BarramundiFish","originalSize":12488256,"draco":12386132,"dracoError":null,"meshoptT":12390620,"meshoptTError":null,"meshoptG":12388396,"meshoptGError":null,"geoOriginal":76684,"geoDraco":12948,"geoDracoError":null,"geoMeshoptT":20620,"geoMeshoptTError":null,"geoMeshoptG":17896,"geoMeshoptGError":null},{"name":"CarConcept","originalSize":11708680,"draco":4191260,"dracoError":null,"meshoptT":5193336,"meshoptTError":null,"meshoptG":4544480,"meshoptGError":null,"geoOriginal":5270868,"geoDraco":719736,"geoDracoError":null,"geoMeshoptT":1353896,"geoMeshoptTError":null,"geoMeshoptG":884604,"geoMeshoptGError":null},{"name":"MetalRoughSpheres","originalSize":11220636,"draco":906968,"dracoError":null,"meshoptT":2134704,"meshoptTError":null,"meshoptG":1942456,"meshoptGError":null,"geoOriginal":9155696,"geoDraco":788872,"geoDracoError":null,"geoMeshoptT":1547336,"geoMeshoptTError":null,"geoMeshoptG":1628584,"geoMeshoptGError":null},{"name":"BoomBox","originalSize":10614316,"draco":10446492,"dracoError":null,"meshoptT":10456320,"meshoptTError":null,"meshoptG":10451896,"meshoptGError":null,"geoOriginal":123004,"geoDraco":19444,"geoDracoError":null,"geoMeshoptT":33052,"geoMeshoptTError":null,"geoMeshoptG":28192,"geoMeshoptGError":null},{"name":"CommercialRefrigerator","originalSize":10128676,"draco":2976808,"dracoError":null,"meshoptT":3768020,"meshoptTError":null,"meshoptG":3361192,"meshoptGError":null,"geoOriginal":5296168,"geoDraco":465920,"geoDracoError":null,"geoMeshoptT":921508,"geoMeshoptTError":null,"geoMeshoptG":790800,"geoMeshoptGError":null},{"name":"SheenWoodLeatherSofa","originalSize":10105264,"draco":3748536,"dracoError":null,"meshoptT":5407600,"meshoptTError":null,"meshoptG":3887536,"meshoptGError":null,"geoOriginal":4993924,"geoDraco":152816,"geoDracoError":null,"geoMeshoptT":1017256,"geoMeshoptTError":null,"geoMeshoptG":231816,"geoMeshoptGError":null},{"name":"SpecGlossVsMetalRough","originalSize":9984212,"draco":9880320,"dracoError":null,"meshoptT":9869660,"meshoptTError":null,"meshoptG":9866048,"meshoptGError":null,"geoOriginal":91812,"geoDraco":28448,"geoDracoError":null,"geoMeshoptT":26152,"geoMeshoptTError":null,"geoMeshoptG":20620,"geoMeshoptGError":null},{"name":"BoomBoxWithAxes","originalSize":9661408,"draco":9173840,"dracoError":null,"meshoptT":9203332,"meshoptTError":null,"meshoptG":9169416,"meshoptGError":null,"geoOriginal":349600,"geoDraco":54496,"geoDracoError":null,"geoMeshoptT":88356,"geoMeshoptTError":null,"geoMeshoptG":69952,"geoMeshoptGError":null},{"name":"Lantern","originalSize":9564304,"draco":9372696,"dracoError":null,"meshoptT":9386956,"meshoptTError":null,"meshoptG":9375816,"meshoptGError":null,"geoOriginal":134228,"geoDraco":19664,"geoDracoError":null,"geoMeshoptT":36120,"geoMeshoptTError":null,"geoMeshoptG":25228,"geoMeshoptGError":null},{"name":"IridescenceAbalone","originalSize":9275308,"draco":9161208,"dracoError":null,"meshoptT":9177008,"meshoptTError":null,"meshoptG":9173348,"meshoptGError":null,"geoOriginal":113464,"geoDraco":19388,"geoDracoError":null,"geoMeshoptT":30208,"geoMeshoptTError":null,"geoMeshoptG":27120,"geoMeshoptGError":null},{"name":"WaterBottle","originalSize":8966824,"draco":8840024,"dracoError":null,"meshoptT":8851608,"meshoptTError":null,"meshoptG":8849080,"meshoptGError":null,"geoOriginal":89228,"geoDraco":13340,"geoDracoError":null,"geoMeshoptT":23364,"geoMeshoptTError":null,"geoMeshoptG":18952,"geoMeshoptGError":null},{"name":"ScatteringSkull","originalSize":8958760,"draco":2830856,"dracoError":null,"meshoptT":3127040,"meshoptTError":null,"meshoptG":2899896,"meshoptGError":null,"geoOriginal":4617596,"geoDraco":419180,"geoDracoError":null,"geoMeshoptT":763848,"geoMeshoptTError":null,"geoMeshoptG":707448,"geoMeshoptGError":null},{"name":"Avocado","originalSize":8110172,"draco":8092084,"dracoError":null,"meshoptT":8094200,"meshoptTError":null,"meshoptG":8093464,"meshoptGError":null,"geoOriginal":14800,"geoDraco":3648,"geoDracoError":null,"geoMeshoptT":5704,"geoMeshoptTError":null,"geoMeshoptG":4808,"geoMeshoptGError":null},{"name":"AnimationPointerUVs","originalSize":7935776,"draco":2839684,"dracoError":null,"meshoptT":2973828,"meshoptTError":null,"meshoptG":2644356,"meshoptGError":null,"geoOriginal":3461292,"geoDraco":336536,"geoDracoError":null,"geoMeshoptT":493372,"geoMeshoptTError":null,"geoMeshoptG":147940,"geoMeshoptGError":null},{"name":"AnisotropyBarnLamp","originalSize":7833340,"draco":7485100,"dracoError":null,"meshoptT":7511536,"meshoptTError":null,"meshoptG":7498864,"meshoptGError":null,"geoOriginal":249540,"geoDraco":34788,"geoDracoError":null,"geoMeshoptT":61572,"geoMeshoptTError":null,"geoMeshoptG":50140,"geoMeshoptGError":null},{"name":"MaterialsVariantsShoe","originalSize":7832440,"draco":7207868,"dracoError":null,"meshoptT":7273580,"meshoptTError":null,"meshoptG":7258180,"meshoptGError":null,"geoOriginal":598948,"geoDraco":65392,"geoDracoError":null,"geoMeshoptT":111924,"geoMeshoptTError":null,"geoMeshoptG":96580,"geoMeshoptGError":null},{"name":"ChronographWatch","originalSize":7441296,"draco":3879408,"dracoError":null,"meshoptT":4431968,"meshoptTError":null,"meshoptG":4239100,"meshoptGError":null,"geoOriginal":3134364,"geoDraco":402728,"geoDracoError":null,"geoMeshoptT":777520,"geoMeshoptTError":null,"geoMeshoptG":601400,"geoMeshoptGError":null},{"name":"DragonDispersion","originalSize":6401568,"draco":1159324,"dracoError":null,"meshoptT":2059208,"meshoptTError":null,"meshoptG":1497188,"meshoptGError":null,"geoOriginal":4706484,"geoDraco":432404,"geoDracoError":null,"geoMeshoptT":893776,"geoMeshoptTError":null,"geoMeshoptG":524996,"geoMeshoptGError":null},{"name":"DragonAttenuation","originalSize":6401496,"draco":1169400,"dracoError":null,"meshoptT":1889124,"meshoptTError":null,"meshoptG":1499552,"meshoptGError":null,"geoOriginal":4705172,"geoDraco":440680,"geoDracoError":null,"geoMeshoptT":894068,"geoMeshoptTError":null,"geoMeshoptG":525676,"geoMeshoptGError":null},{"name":"PotOfCoalsAnimationPointer","originalSize":6325728,"draco":4413652,"dracoError":null,"meshoptT":4902060,"meshoptTError":null,"meshoptG":4443788,"meshoptGError":null,"geoOriginal":1541948,"geoDraco":56156,"geoDracoError":null,"geoMeshoptT":368568,"geoMeshoptTError":null,"geoMeshoptG":75316,"geoMeshoptGError":null},{"name":"DiffuseTransmissionPlant","originalSize":5751688,"draco":4038524,"dracoError":null,"meshoptT":4187964,"meshoptTError":null,"meshoptG":4120816,"meshoptGError":null,"geoOriginal":1770064,"geoDraco":376664,"geoDracoError":null,"geoMeshoptT":486192,"geoMeshoptTError":null,"geoMeshoptG":291288,"geoMeshoptGError":null},{"name":"IridescentDishWithOlives","originalSize":5742576,"draco":4991500,"dracoError":null,"meshoptT":5094616,"meshoptTError":null,"meshoptG":5065076,"meshoptGError":null,"geoOriginal":717064,"geoDraco":73732,"geoDracoError":null,"geoMeshoptT":140436,"geoMeshoptTError":null,"geoMeshoptG":103176,"geoMeshoptGError":null},{"name":"ToyCar","originalSize":5421960,"draco":2139552,"dracoError":null,"meshoptT":2533128,"meshoptTError":null,"meshoptG":2397944,"meshoptGError":null,"geoOriginal":3050216,"geoDraco":297556,"geoDracoError":null,"geoMeshoptT":581708,"geoMeshoptTError":null,"geoMeshoptG":441888,"geoMeshoptGError":null},{"name":"CompareAmbientOcclusion","originalSize":4826928,"draco":1811868,"dracoError":null,"meshoptT":1941564,"meshoptTError":null,"meshoptG":1690948,"meshoptGError":null,"geoOriginal":2917280,"geoDraco":383708,"geoDracoError":null,"geoMeshoptT":498944,"geoMeshoptTError":null,"geoMeshoptG":234608,"geoMeshoptGError":null},{"name":"DiffuseTransmissionTeacup","originalSize":4794224,"draco":1829112,"dracoError":null,"meshoptT":2487576,"meshoptTError":null,"meshoptG":1890304,"meshoptGError":null,"geoOriginal":2369572,"geoDraco":65712,"geoDracoError":null,"geoMeshoptT":503076,"geoMeshoptTError":null,"geoMeshoptG":103136,"geoMeshoptGError":null},{"name":"PotOfCoals","originalSize":4695536,"draco":2792332,"dracoError":null,"meshoptT":3276756,"meshoptTError":null,"meshoptG":2823560,"meshoptGError":null,"geoOriginal":1532896,"geoDraco":54036,"geoDracoError":null,"geoMeshoptT":364372,"geoMeshoptTError":null,"geoMeshoptG":74088,"geoMeshoptGError":null},{"name":"SpecularSilkPouf","originalSize":4632456,"draco":2558272,"dracoError":null,"meshoptT":2733084,"meshoptTError":null,"meshoptG":2698532,"meshoptGError":null,"geoOriginal":1980940,"geoDraco":230012,"geoDracoError":null,"geoMeshoptT":346796,"geoMeshoptTError":null,"geoMeshoptG":320448,"geoMeshoptGError":null},{"name":"LightsPunctualLamp","originalSize":4339296,"draco":4138220,"dracoError":null,"meshoptT":4150352,"meshoptTError":null,"meshoptG":4141520,"meshoptGError":null,"geoOriginal":149300,"geoDraco":25200,"geoDracoError":null,"geoMeshoptT":44828,"geoMeshoptTError":null,"geoMeshoptG":31112,"geoMeshoptGError":null},{"name":"SheenCloth","originalSize":4176332,"draco":1123796,"dracoError":null,"meshoptT":1336692,"meshoptTError":null,"meshoptG":1303880,"meshoptGError":null,"geoOriginal":2086412,"geoDraco":240160,"geoDracoError":null,"geoMeshoptT":450664,"geoMeshoptTError":null,"geoMeshoptG":427916,"geoMeshoptGError":null},{"name":"MandarinOrange","originalSize":4146764,"draco":3034072,"dracoError":null,"meshoptT":3155896,"meshoptTError":null,"meshoptG":3124888,"meshoptGError":null,"geoOriginal":1070692,"geoDraco":116516,"geoDracoError":null,"geoMeshoptT":203760,"geoMeshoptTError":null,"geoMeshoptG":165592,"geoMeshoptGError":null},{"name":"SheenChair","originalSize":4125664,"draco":3133240,"dracoError":null,"meshoptT":3341872,"meshoptTError":null,"meshoptG":3234472,"meshoptGError":null,"geoOriginal":783092,"geoDraco":105804,"geoDracoError":null,"geoMeshoptT":189432,"geoMeshoptTError":null,"geoMeshoptG":163264,"geoMeshoptGError":null},{"name":"IridescenceLamp","originalSize":4083960,"draco":3682120,"dracoError":null,"meshoptT":3744280,"meshoptTError":null,"meshoptG":3729192,"meshoptGError":null,"geoOriginal":372804,"geoDraco":51248,"geoDracoError":null,"geoMeshoptT":91508,"geoMeshoptTError":null,"geoMeshoptG":77556,"geoMeshoptGError":null},{"name":"CompareAlphaCoverage","originalSize":3870552,"draco":3868224,"dracoError":null,"meshoptT":3867932,"meshoptTError":null,"meshoptG":3868652,"meshoptGError":null,"geoOriginal":7468,"geoDraco":5576,"geoDracoError":null,"geoMeshoptT":5352,"geoMeshoptTError":null,"geoMeshoptG":null,"geoMeshoptGError":"Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"},{"name":"DamagedHelmet","originalSize":3773736,"draco":3293532,"dracoError":null,"meshoptT":3400508,"meshoptTError":null,"meshoptG":3350308,"meshoptGError":null,"geoOriginal":443128,"geoDraco":58504,"geoDracoError":null,"geoMeshoptT":111428,"geoMeshoptTError":null,"geoMeshoptG":94704,"geoMeshoptGError":null},{"name":"BrainStem","originalSize":3174448,"draco":1393368,"dracoError":null,"meshoptT":532692,"meshoptTError":null,"meshoptG":370460,"meshoptGError":null,"geoOriginal":3168400,"geoDraco":1387316,"geoDracoError":null,"geoMeshoptT":585248,"geoMeshoptTError":null,"geoMeshoptG":310672,"geoMeshoptGError":null},{"name":"GlamVelvetSofa","originalSize":3149896,"draco":3045720,"dracoError":null,"meshoptT":3062032,"meshoptTError":null,"meshoptG":3056548,"meshoptGError":null,"geoOriginal":104956,"geoDraco":20768,"geoDracoError":null,"geoMeshoptT":31348,"geoMeshoptTError":null,"geoMeshoptG":26384,"geoMeshoptGError":null},{"name":"AlphaBlendModeTest","originalSize":2975888,"draco":2971304,"dracoError":null,"meshoptT":2973404,"meshoptTError":null,"meshoptG":2968780,"meshoptGError":null,"geoOriginal":10216,"geoDraco":7956,"geoDracoError":null,"geoMeshoptT":8636,"geoMeshoptTError":null,"geoMeshoptG":5452,"geoMeshoptGError":null},{"name":"VirtualCity","originalSize":2735328,"draco":2170412,"dracoError":null,"meshoptT":1427872,"meshoptTError":null,"meshoptG":1208676,"meshoptGError":null,"geoOriginal":1667400,"geoDraco":1213108,"geoDracoError":null,"geoMeshoptT":509772,"geoMeshoptTError":null,"geoMeshoptG":78128,"geoMeshoptGError":null},{"name":"GlassHurricaneCandleHolder","originalSize":2705236,"draco":2619296,"dracoError":null,"meshoptT":2632600,"meshoptTError":null,"meshoptG":2628824,"meshoptGError":null,"geoOriginal":84244,"geoDraco":15008,"geoDracoError":null,"geoMeshoptT":24300,"geoMeshoptTError":null,"geoMeshoptG":18472,"geoMeshoptGError":null},{"name":"IORTestGrid","originalSize":2625404,"draco":113172,"dracoError":null,"meshoptT":101416,"meshoptTError":null,"meshoptG":43676,"meshoptGError":null,"geoOriginal":2623688,"geoDraco":111784,"geoDracoError":null,"geoMeshoptT":99308,"geoMeshoptTError":null,"geoMeshoptG":41836,"geoMeshoptGError":null},{"name":"TransmissionOrderTest","originalSize":2311808,"draco":128920,"dracoError":null,"meshoptT":517908,"meshoptTError":null,"meshoptG":215944,"meshoptGError":null,"geoOriginal":1798004,"geoDraco":96356,"geoDracoError":null,"geoMeshoptT":309064,"geoMeshoptTError":null,"geoMeshoptG":153508,"geoMeshoptGError":null},{"name":"DispersionTest","originalSize":2310424,"draco":183896,"dracoError":null,"meshoptT":702976,"meshoptTError":null,"meshoptG":229512,"meshoptGError":null,"geoOriginal":1791576,"geoDraco":146540,"geoDracoError":null,"geoMeshoptT":317092,"geoMeshoptTError":null,"geoMeshoptG":161844,"geoMeshoptGError":null},{"name":"ChairDamaskPurplegold","originalSize":2028800,"draco":1771816,"dracoError":null,"meshoptT":1851000,"meshoptTError":null,"meshoptG":1786540,"meshoptGError":null,"geoOriginal":219684,"geoDraco":42820,"geoDracoError":null,"geoMeshoptT":69648,"geoMeshoptTError":null,"geoMeshoptG":46972,"geoMeshoptGError":null},{"name":"SheenTestGrid","originalSize":1839036,"draco":84016,"dracoError":null,"meshoptT":61104,"meshoptTError":null,"meshoptG":24040,"meshoptGError":null,"geoOriginal":1837844,"geoDraco":82840,"geoDracoError":null,"geoMeshoptT":59640,"geoMeshoptTError":null,"geoMeshoptG":22260,"geoMeshoptGError":null},{"name":"GlassVaseFlowers","originalSize":1819788,"draco":1678908,"dracoError":null,"meshoptT":1693872,"meshoptTError":null,"meshoptG":1695732,"meshoptGError":null,"geoOriginal":147376,"geoDraco":33464,"geoDracoError":null,"geoMeshoptT":40252,"geoMeshoptTError":null,"geoMeshoptG":33092,"geoMeshoptGError":null},{"name":"NormalTangentTest","originalSize":1796668,"draco":1647036,"dracoError":null,"meshoptT":1668796,"meshoptTError":null,"meshoptG":1664052,"meshoptGError":null,"geoOriginal":143400,"geoDraco":19448,"geoDracoError":null,"geoMeshoptT":35160,"geoMeshoptTError":null,"geoMeshoptG":32556,"geoMeshoptGError":null},{"name":"Suzanne","originalSize":1783592,"draco":1230860,"dracoError":null,"meshoptT":1327096,"meshoptTError":null,"meshoptG":1215508,"meshoptGError":null,"geoOriginal":307940,"geoDraco":13812,"geoDracoError":null,"geoMeshoptT":86372,"geoMeshoptTError":null,"geoMeshoptG":18816,"geoMeshoptGError":null},{"name":"NormalTangentMirrorTest","originalSize":1566688,"draco":1427884,"dracoError":null,"meshoptT":1438120,"meshoptTError":null,"meshoptG":1434956,"meshoptGError":null,"geoOriginal":99064,"geoDraco":13200,"geoDracoError":null,"geoMeshoptT":23940,"geoMeshoptTError":null,"geoMeshoptG":22040,"geoMeshoptGError":null},{"name":"CompareBaseColor","originalSize":1507044,"draco":436564,"dracoError":null,"meshoptT":515148,"meshoptTError":null,"meshoptG":441340,"meshoptGError":null,"geoOriginal":887488,"geoDraco":29296,"geoDracoError":null,"geoMeshoptT":82140,"geoMeshoptTError":null,"geoMeshoptG":30364,"geoMeshoptGError":null},{"name":"TransmissionTest","originalSize":1472632,"draco":340844,"dracoError":null,"meshoptT":291700,"meshoptTError":null,"meshoptG":302036,"meshoptGError":null,"geoOriginal":1247780,"geoDraco":290264,"geoDracoError":null,"geoMeshoptT":201020,"geoMeshoptTError":null,"geoMeshoptG":196312,"geoMeshoptGError":null},{"name":"CompareSpecular","originalSize":1407888,"draco":1206512,"dracoError":null,"meshoptT":1216064,"meshoptTError":null,"meshoptG":1205964,"meshoptGError":null,"geoOriginal":189352,"geoDraco":24756,"geoDracoError":null,"geoMeshoptT":24748,"geoMeshoptTError":null,"geoMeshoptG":21992,"geoMeshoptGError":null},{"name":"ClearcoatWicker","originalSize":1299516,"draco":1236876,"dracoError":null,"meshoptT":1249528,"meshoptTError":null,"meshoptG":1245476,"meshoptGError":null,"geoOriginal":61160,"geoDraco":9380,"geoDracoError":null,"geoMeshoptT":17768,"geoMeshoptTError":null,"geoMeshoptG":14388,"geoMeshoptGError":null},{"name":"TransmissionThinwallTestGrid","originalSize":1187896,"draco":55124,"dracoError":null,"meshoptT":56484,"meshoptTError":null,"meshoptG":19648,"meshoptGError":null,"geoOriginal":1186704,"geoDraco":53944,"geoDracoError":null,"geoMeshoptT":55020,"geoMeshoptTError":null,"geoMeshoptG":18328,"geoMeshoptGError":null},{"name":"CompareAnisotropy","originalSize":1083616,"draco":330940,"dracoError":null,"meshoptT":357976,"meshoptTError":null,"meshoptG":334280,"meshoptGError":null,"geoOriginal":684312,"geoDraco":69804,"geoDracoError":null,"geoMeshoptT":72528,"geoMeshoptTError":null,"geoMeshoptG":61032,"geoMeshoptGError":null},{"name":"GlassBrokenWindow","originalSize":1076708,"draco":1045168,"dracoError":null,"meshoptT":1052644,"meshoptTError":null,"meshoptG":null,"meshoptGError":"Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76","geoOriginal":32436,"geoDraco":7136,"geoDracoError":null,"geoMeshoptT":12112,"geoMeshoptTError":null,"geoMeshoptG":8340,"geoMeshoptGError":null},{"name":"CompareSheen","originalSize":883472,"draco":834780,"dracoError":null,"meshoptT":836828,"meshoptTError":null,"meshoptG":833624,"meshoptGError":null,"geoOriginal":49580,"geoDraco":9228,"geoDracoError":null,"geoMeshoptT":9240,"geoMeshoptTError":null,"geoMeshoptG":7960,"geoMeshoptGError":null},{"name":"AnisotropyRotationTest","originalSize":831616,"draco":561284,"dracoError":null,"meshoptT":558568,"meshoptTError":null,"meshoptG":569220,"meshoptGError":null,"geoOriginal":166292,"geoDraco":25128,"geoDracoError":null,"geoMeshoptT":19816,"geoMeshoptTError":null,"geoMeshoptG":14340,"geoMeshoptGError":null},{"name":"MorphStressTest","originalSize":575880,"draco":524612,"dracoError":null,"meshoptT":238452,"meshoptTError":null,"meshoptG":213392,"meshoptGError":null,"geoOriginal":371136,"geoDraco":283680,"geoDracoError":null,"geoMeshoptT":52904,"geoMeshoptTError":null,"geoMeshoptG":19600,"geoMeshoptGError":null},{"name":"AnimatedCube","originalSize":569300,"draco":567820,"dracoError":null,"meshoptT":569708,"meshoptTError":null,"meshoptG":569468,"meshoptGError":null,"geoOriginal":2124,"geoDraco":1340,"geoDracoError":null,"geoMeshoptT":2640,"geoMeshoptTError":null,"geoMeshoptG":1860,"geoMeshoptGError":null},{"name":"Cube","originalSize":568800,"draco":567324,"dracoError":null,"meshoptT":568776,"meshoptTError":null,"meshoptG":568304,"meshoptGError":null,"geoOriginal":1796,"geoDraco":1012,"geoDracoError":null,"geoMeshoptT":1892,"geoMeshoptTError":null,"geoMeshoptG":1844,"geoMeshoptGError":null},{"name":"IridescenceSuzanne","originalSize":507172,"draco":435004,"dracoError":null,"meshoptT":417208,"meshoptTError":null,"meshoptG":426244,"meshoptGError":null,"geoOriginal":105964,"geoDraco":41992,"geoDracoError":null,"geoMeshoptT":31468,"geoMeshoptTError":null,"geoMeshoptG":20660,"geoMeshoptGError":null},{"name":"DirectionalLight","originalSize":453416,"draco":68244,"dracoError":null,"meshoptT":40336,"meshoptTError":null,"meshoptG":38444,"meshoptGError":null,"geoOriginal":453416,"geoDraco":68244,"geoDracoError":null,"geoMeshoptT":40336,"geoMeshoptTError":null,"geoMeshoptG":38316,"geoMeshoptGError":null},{"name":"RecursiveSkeletons","originalSize":449036,"draco":447428,"dracoError":null,"meshoptT":151284,"meshoptTError":null,"meshoptG":301988,"meshoptGError":null,"geoOriginal":357884,"geoDraco":356276,"geoDracoError":null,"geoMeshoptT":301028,"geoMeshoptTError":null,"geoMeshoptG":84840,"geoMeshoptGError":null},{"name":"CarbonFibre","originalSize":429648,"draco":348444,"dracoError":null,"meshoptT":365240,"meshoptTError":null,"meshoptG":358884,"meshoptGError":null,"geoOriginal":76204,"geoDraco":10052,"geoDracoError":null,"geoMeshoptT":19176,"geoMeshoptTError":null,"geoMeshoptG":14880,"geoMeshoptGError":null},{"name":"CesiumMan","originalSize":427948,"draco":243212,"dracoError":null,"meshoptT":227680,"meshoptTError":null,"meshoptG":207768,"meshoptGError":null,"geoOriginal":238468,"geoDraco":75856,"geoDracoError":null,"geoMeshoptT":58816,"geoMeshoptTError":null,"geoMeshoptG":30784,"geoMeshoptGError":null},{"name":"CompareVolume","originalSize":398240,"draco":157216,"dracoError":null,"meshoptT":163580,"meshoptTError":null,"meshoptG":152856,"meshoptGError":null,"geoOriginal":224932,"geoDraco":32284,"geoDracoError":null,"geoMeshoptT":30360,"geoMeshoptTError":null,"geoMeshoptG":22880,"geoMeshoptGError":null},{"name":"TransmissionRoughnessTest","originalSize":393544,"draco":190572,"dracoError":null,"meshoptT":133460,"meshoptTError":null,"meshoptG":121536,"meshoptGError":null,"geoOriginal":273940,"geoDraco":127932,"geoDracoError":null,"geoMeshoptT":58364,"geoMeshoptTError":null,"geoMeshoptG":50452,"geoMeshoptGError":null},{"name":"TextureTransformMultiTest","originalSize":388288,"draco":337664,"dracoError":null,"meshoptT":320092,"meshoptTError":null,"meshoptG":324672,"meshoptGError":null,"geoOriginal":54216,"geoDraco":35552,"geoDracoError":null,"geoMeshoptT":22824,"geoMeshoptTError":null,"geoMeshoptG":23260,"geoMeshoptGError":null},{"name":"CesiumMilkTruck","originalSize":369724,"draco":240096,"dracoError":null,"meshoptT":264096,"meshoptTError":null,"meshoptG":249700,"meshoptGError":null,"geoOriginal":117856,"geoDraco":16780,"geoDracoError":null,"geoMeshoptT":32492,"geoMeshoptTError":null,"geoMeshoptG":22132,"geoMeshoptGError":null},{"name":"SunglassesKhronos","originalSize":369072,"draco":129928,"dracoError":null,"meshoptT":158492,"meshoptTError":null,"meshoptG":145220,"meshoptGError":null,"geoOriginal":266296,"geoDraco":45020,"geoDracoError":null,"geoMeshoptT":73096,"geoMeshoptTError":null,"geoMeshoptG":59804,"geoMeshoptGError":null},{"name":"CompareTransmission","originalSize":355500,"draco":114476,"dracoError":null,"meshoptT":120836,"meshoptTError":null,"meshoptG":110104,"meshoptGError":null,"geoOriginal":224752,"geoDraco":32104,"geoDracoError":null,"geoMeshoptT":30180,"geoMeshoptTError":null,"geoMeshoptG":22668,"geoMeshoptGError":null},{"name":"EnvironmentTest","originalSize":344940,"draco":78584,"dracoError":null,"meshoptT":91948,"meshoptTError":null,"meshoptG":149984,"meshoptGError":null,"geoOriginal":269256,"geoDraco":56256,"geoDracoError":null,"geoMeshoptT":61020,"geoMeshoptTError":null,"geoMeshoptG":104072,"geoMeshoptGError":null},{"name":"MetalRoughSpheresNoTextures","originalSize":292372,"draco":2237552,"dracoError":null,"meshoptT":110392,"meshoptTError":null,"meshoptG":84564,"meshoptGError":null,"geoOriginal":292372,"geoDraco":2237552,"geoDracoError":null,"geoMeshoptT":110392,"geoMeshoptTError":null,"geoMeshoptG":84564,"geoMeshoptGError":null},{"name":"ClearCoatTest","originalSize":258080,"draco":336888,"dracoError":null,"meshoptT":214144,"meshoptTError":null,"meshoptG":216980,"meshoptGError":null,"geoOriginal":54680,"geoDraco":127592,"geoDracoError":null,"geoMeshoptT":29644,"geoMeshoptTError":null,"geoMeshoptG":17360,"geoMeshoptGError":null},{"name":"AnisotropyDiscTest","originalSize":240768,"draco":153500,"dracoError":null,"meshoptT":158468,"meshoptTError":null,"meshoptG":160720,"meshoptGError":null,"geoOriginal":103384,"geoDraco":17600,"geoDracoError":null,"geoMeshoptT":24452,"geoMeshoptTError":null,"geoMeshoptG":23620,"geoMeshoptGError":null},{"name":"DiffuseTransmissionTest","originalSize":233416,"draco":58380,"dracoError":null,"meshoptT":55612,"meshoptTError":null,"meshoptG":50664,"meshoptGError":null,"geoOriginal":153420,"geoDraco":43348,"geoDracoError":null,"geoMeshoptT":40688,"geoMeshoptTError":null,"geoMeshoptG":32308,"geoMeshoptGError":null},{"name":"IridescenceDielectricSpheres","originalSize":224908,"draco":2262140,"dracoError":null,"meshoptT":200592,"meshoptTError":null,"meshoptG":241028,"meshoptGError":null,"geoOriginal":181668,"geoDraco":2219012,"geoDracoError":null,"geoMeshoptT":156740,"geoMeshoptTError":null,"geoMeshoptG":191936,"geoMeshoptGError":null},{"name":"SpecularTest","originalSize":223504,"draco":174588,"dracoError":null,"meshoptT":93840,"meshoptTError":null,"meshoptG":85972,"meshoptGError":null,"geoOriginal":161708,"geoDraco":136628,"geoDracoError":null,"geoMeshoptT":51096,"geoMeshoptTError":null,"geoMeshoptG":41308,"geoMeshoptGError":null},{"name":"CompareNormal","originalSize":220456,"draco":110632,"dracoError":null,"meshoptT":129328,"meshoptTError":null,"meshoptG":121840,"meshoptGError":null,"geoOriginal":117260,"geoDraco":18356,"geoDracoError":null,"geoMeshoptT":32808,"geoMeshoptTError":null,"geoMeshoptG":26332,"geoMeshoptGError":null},{"name":"IridescenceMetallicSpheres","originalSize":215760,"draco":2252992,"dracoError":null,"meshoptT":191444,"meshoptTError":null,"meshoptG":218204,"meshoptGError":null,"geoOriginal":171168,"geoDraco":2208508,"geoDracoError":null,"geoMeshoptT":146236,"geoMeshoptTError":null,"geoMeshoptG":167760,"geoMeshoptGError":null},{"name":"CompareIridescence","originalSize":214260,"draco":165572,"dracoError":null,"meshoptT":167620,"meshoptTError":null,"meshoptG":164508,"meshoptGError":null,"geoOriginal":49556,"geoDraco":9204,"geoDracoError":null,"geoMeshoptT":9216,"geoMeshoptTError":null,"geoMeshoptG":7932,"geoMeshoptGError":null},{"name":"CompareIor","originalSize":212428,"draco":163732,"dracoError":null,"meshoptT":166500,"meshoptTError":null,"meshoptG":162380,"meshoptGError":null,"geoOriginal":50632,"geoDraco":10272,"geoDracoError":null,"geoMeshoptT":10728,"geoMeshoptTError":null,"geoMeshoptG":8576,"geoMeshoptGError":null},{"name":"CompareClearcoat","originalSize":193132,"draco":120088,"dracoError":null,"meshoptT":116788,"meshoptTError":null,"meshoptG":113780,"meshoptGError":null,"geoOriginal":74164,"geoDraco":13624,"geoDracoError":null,"geoMeshoptT":9588,"geoMeshoptTError":null,"geoMeshoptG":8296,"geoMeshoptGError":null},{"name":"CompareMetallic","originalSize":171672,"draco":123000,"dracoError":null,"meshoptT":125048,"meshoptTError":null,"meshoptG":121768,"meshoptGError":null,"geoOriginal":49428,"geoDraco":9096,"geoDracoError":null,"geoMeshoptT":9108,"geoMeshoptTError":null,"geoMeshoptG":7832,"geoMeshoptGError":null},{"name":"Fox","originalSize":164252,"draco":91924,"dracoError":null,"meshoptT":78272,"meshoptTError":null,"meshoptG":58948,"meshoptGError":null,"geoOriginal":116688,"geoDraco":57060,"geoDracoError":null,"geoMeshoptT":37632,"geoMeshoptTError":null,"geoMeshoptG":9492,"geoMeshoptGError":null},{"name":"CompareRoughness","originalSize":155144,"draco":106472,"dracoError":null,"meshoptT":108520,"meshoptTError":null,"meshoptG":105228,"meshoptGError":null,"geoOriginal":49448,"geoDraco":9112,"geoDracoError":null,"geoMeshoptT":9128,"geoMeshoptTError":null,"geoMeshoptG":7836,"geoMeshoptGError":null},{"name":"Duck","originalSize":120008,"draco":35176,"dracoError":null,"meshoptT":48200,"meshoptTError":null,"meshoptG":44384,"meshoptGError":null,"geoOriginal":84164,"geoDraco":14804,"geoDracoError":null,"geoMeshoptT":23872,"geoMeshoptTError":null,"geoMeshoptG":20916,"geoMeshoptGError":null},{"name":"ClearCoatCarPaint","originalSize":116824,"draco":54160,"dracoError":null,"meshoptT":66808,"meshoptTError":null,"meshoptG":62280,"meshoptGError":null,"geoOriginal":61332,"geoDraco":9528,"geoDracoError":null,"geoMeshoptT":17916,"geoMeshoptTError":null,"geoMeshoptG":14448,"geoMeshoptGError":null},{"name":"CompareEmissiveStrength","originalSize":111268,"draco":62576,"dracoError":null,"meshoptT":64644,"meshoptTError":null,"meshoptG":61208,"meshoptGError":null,"geoOriginal":49768,"geoDraco":9416,"geoDracoError":null,"geoMeshoptT":9452,"geoMeshoptTError":null,"geoMeshoptG":8104,"geoMeshoptGError":null},{"name":"XmpMetadataRoundedCube","originalSize":105936,"draco":7192,"dracoError":null,"meshoptT":27176,"meshoptTError":null,"meshoptG":9304,"meshoptGError":null,"geoOriginal":105936,"geoDraco":7192,"geoDracoError":null,"geoMeshoptT":27176,"geoMeshoptTError":null,"geoMeshoptG":9304,"geoMeshoptGError":null},{"name":"AnisotropyStrengthTest","originalSize":94364,"draco":445176,"dracoError":null,"meshoptT":47300,"meshoptTError":null,"meshoptG":41112,"meshoptGError":null,"geoOriginal":53552,"geoDraco":344160,"geoDracoError":null,"geoMeshoptT":28628,"geoMeshoptTError":null,"geoMeshoptG":27936,"geoMeshoptGError":null},{"name":"Box With Spaces","originalSize":86708,"draco":86080,"dracoError":null,"meshoptT":87172,"meshoptTError":null,"meshoptG":87336,"meshoptGError":null,"geoOriginal":1504,"geoDraco":1016,"geoDracoError":null,"geoMeshoptT":1848,"geoMeshoptTError":null,"geoMeshoptG":1800,"geoMeshoptGError":null},{"name":"TwoSidedPlane","originalSize":85312,"draco":85216,"dracoError":null,"meshoptT":86488,"meshoptTError":null,"meshoptG":86796,"meshoptGError":null,"geoOriginal":1000,"geoDraco":976,"geoDracoError":null,"geoMeshoptT":1740,"geoMeshoptTError":null,"geoMeshoptG":1712,"geoMeshoptGError":null},{"name":"NegativeScaleTest","originalSize":62156,"draco":48436,"dracoError":null,"meshoptT":47096,"meshoptTError":null,"meshoptG":40636,"meshoptGError":null,"geoOriginal":31804,"geoDraco":18512,"geoDracoError":null,"geoMeshoptT":16044,"geoMeshoptTError":null,"geoMeshoptG":10464,"geoMeshoptGError":null},{"name":"CompareDispersion","originalSize":59484,"draco":53616,"dracoError":null,"meshoptT":55324,"meshoptTError":null,"meshoptG":null,"meshoptGError":"Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76","geoOriginal":8104,"geoDraco":3572,"geoDracoError":null,"geoMeshoptT":4752,"geoMeshoptTError":null,"geoMeshoptG":3972,"geoMeshoptGError":null},{"name":"AttenuationTest","originalSize":57700,"draco":52496,"dracoError":null,"meshoptT":50192,"meshoptTError":null,"meshoptG":51172,"meshoptGError":null,"geoOriginal":21220,"geoDraco":17256,"geoDracoError":null,"geoMeshoptT":13636,"geoMeshoptTError":null,"geoMeshoptG":14920,"geoMeshoptGError":null},{"name":"MorphPrimitivesTest","originalSize":53584,"draco":53000,"dracoError":null,"meshoptT":54712,"meshoptTError":null,"meshoptG":53396,"meshoptGError":null,"geoOriginal":3332,"geoDraco":2848,"geoDracoError":null,"geoMeshoptT":4052,"geoMeshoptTError":null,"geoMeshoptG":2908,"geoMeshoptGError":null},{"name":"MultiUVTest","originalSize":42588,"draco":41536,"dracoError":null,"meshoptT":43148,"meshoptTError":null,"meshoptG":42496,"meshoptGError":null,"geoOriginal":2004,"geoDraco":1544,"geoDracoError":null,"geoMeshoptT":2320,"geoMeshoptTError":null,"geoMeshoptG":2204,"geoMeshoptGError":null},{"name":"TextureSettingsTest","originalSize":41424,"draco":38664,"dracoError":null,"meshoptT":41484,"meshoptTError":null,"meshoptG":37648,"meshoptGError":null,"geoOriginal":11340,"geoDraco":9036,"geoDracoError":null,"geoMeshoptT":9304,"geoMeshoptTError":null,"geoMeshoptG":3452,"geoMeshoptGError":null},{"name":"RiggedFigure","originalSize":40032,"draco":23124,"dracoError":null,"meshoptT":25588,"meshoptTError":null,"meshoptG":13568,"meshoptGError":null,"geoOriginal":34104,"geoDraco":17196,"geoDracoError":null,"geoMeshoptT":22004,"geoMeshoptTError":null,"geoMeshoptG":10928,"geoMeshoptGError":null},{"name":"OrientationTest","originalSize":36772,"draco":13204,"dracoError":null,"meshoptT":24632,"meshoptTError":null,"meshoptG":11056,"meshoptGError":null,"geoOriginal":36772,"geoDraco":13204,"geoDracoError":null,"geoMeshoptT":24632,"geoMeshoptTError":null,"geoMeshoptG":11056,"geoMeshoptGError":null},{"name":"PointLightIntensityTest","originalSize":29876,"draco":22388,"dracoError":null,"meshoptT":25656,"meshoptTError":null,"meshoptG":23588,"meshoptGError":null,"geoOriginal":13372,"geoDraco":6236,"geoDracoError":null,"geoMeshoptT":8904,"geoMeshoptTError":null,"geoMeshoptG":7204,"geoMeshoptGError":null},{"name":"TextureTransformTest","originalSize":26396,"draco":30168,"dracoError":null,"meshoptT":27512,"meshoptTError":null,"meshoptG":28644,"meshoptGError":null,"geoOriginal":3288,"geoDraco":6212,"geoDracoError":null,"geoMeshoptT":3968,"geoMeshoptTError":null,"geoMeshoptG":null,"geoMeshoptGError":"Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"},{"name":"VertexColorTest","originalSize":25456,"draco":22064,"dracoError":null,"meshoptT":24620,"meshoptTError":null,"meshoptG":22616,"meshoptGError":null,"geoOriginal":4656,"geoDraco":2620,"geoDracoError":null,"geoMeshoptT":4156,"geoMeshoptTError":null,"geoMeshoptG":3016,"geoMeshoptGError":null},{"name":"TextureEncodingTest","originalSize":21996,"draco":34724,"dracoError":null,"meshoptT":18096,"meshoptTError":null,"meshoptG":21180,"meshoptGError":null,"geoOriginal":10596,"geoDraco":22964,"geoDracoError":null,"geoMeshoptT":6820,"geoMeshoptTError":null,"geoMeshoptG":6332,"geoMeshoptGError":null},{"name":"AnimatedColorsCube","originalSize":14904,"draco":13300,"dracoError":null,"meshoptT":6972,"meshoptTError":null,"meshoptG":null,"meshoptGError":"Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76","geoOriginal":14540,"geoDraco":12932,"geoDracoError":null,"geoMeshoptT":6612,"geoMeshoptTError":null,"geoMeshoptG":2856,"geoMeshoptGError":null},{"name":"RiggedSimple","originalSize":13712,"draco":5884,"dracoError":null,"meshoptT":6780,"meshoptTError":null,"meshoptG":null,"meshoptGError":"Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76","geoOriginal":13372,"geoDraco":5540,"geoDracoError":null,"geoMeshoptT":6440,"geoMeshoptTError":null,"geoMeshoptG":4672,"geoMeshoptGError":null},{"name":"TextureLinearInterpolationTest","originalSize":13696,"draco":8012,"dracoError":null,"meshoptT":8780,"meshoptTError":null,"meshoptG":null,"meshoptGError":"Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76","geoOriginal":8516,"geoDraco":4520,"geoDracoError":null,"geoMeshoptT":4788,"geoMeshoptTError":null,"geoMeshoptG":3948,"geoMeshoptGError":null},{"name":"TextureCoordinateTest","originalSize":12932,"draco":12928,"dracoError":null,"meshoptT":15032,"meshoptTError":null,"meshoptG":12672,"meshoptGError":null,"geoOriginal":4712,"geoDraco":4700,"geoDracoError":null,"geoMeshoptT":5772,"geoMeshoptTError":null,"geoMeshoptG":null,"geoMeshoptGError":"Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"},{"name":"BoxAnimated","originalSize":11656,"draco":4092,"dracoError":null,"meshoptT":6452,"meshoptTError":null,"meshoptG":6352,"meshoptGError":null,"geoOriginal":11408,"geoDraco":3844,"geoDracoError":null,"geoMeshoptT":6208,"geoMeshoptTError":null,"geoMeshoptG":4296,"geoMeshoptGError":null},{"name":"EmissiveStrengthTest","originalSize":10740,"draco":6856,"dracoError":null,"meshoptT":7048,"meshoptTError":null,"meshoptG":6412,"meshoptGError":null,"geoOriginal":9216,"geoDraco":5684,"geoDracoError":null,"geoMeshoptT":5376,"geoMeshoptTError":null,"geoMeshoptG":4868,"geoMeshoptGError":null},{"name":"InterpolationTest","originalSize":7956,"draco":7484,"dracoError":null,"meshoptT":9372,"meshoptTError":null,"meshoptG":13940,"meshoptGError":null,"geoOriginal":4376,"geoDraco":3908,"geoDracoError":null,"geoMeshoptT":5540,"geoMeshoptTError":null,"geoMeshoptG":null,"geoMeshoptGError":"Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\\win\\async.c, line 76"},{"name":"SimpleInstancing","originalSize":6856,"draco":6272,"dracoError":null,"meshoptT":9504,"meshoptTError":null,"meshoptG":4168,"meshoptGError":null,"geoOriginal":6856,"geoDraco":6272,"geoDracoError":null,"geoMeshoptT":9504,"geoMeshoptTError":null,"geoMeshoptG":4168,"geoMeshoptGError":null},{"name":"AnimatedMorphCube","originalSize":6816,"draco":5996,"dracoError":null,"meshoptT":6928,"meshoptTError":null,"meshoptG":4108,"meshoptGError":null,"geoOriginal":5396,"geoDraco":4932,"geoDracoError":null,"geoMeshoptT":5640,"geoMeshoptTError":null,"geoMeshoptG":2928,"geoMeshoptGError":null},{"name":"BoxTextured","originalSize":5824,"draco":5224,"dracoError":null,"meshoptT":6364,"meshoptTError":null,"meshoptG":6336,"meshoptGError":null,"geoOriginal":1540,"geoDraco":1044,"geoDracoError":null,"geoMeshoptT":1896,"geoMeshoptTError":null,"geoMeshoptG":1816,"geoMeshoptGError":null},{"name":"Unicode❤♻Test","originalSize":5492,"draco":5512,"dracoError":null,"meshoptT":6580,"meshoptTError":null,"meshoptG":6560,"meshoptGError":null,"geoOriginal":948,"geoDraco":964,"geoDracoError":null,"geoMeshoptT":1772,"geoMeshoptTError":null,"geoMeshoptG":1712,"geoMeshoptGError":null},{"name":"BoxTexturedNonPowerOfTwo","originalSize":4512,"draco":3912,"dracoError":null,"meshoptT":5052,"meshoptTError":null,"meshoptG":5020,"meshoptGError":null,"geoOriginal":1540,"geoDraco":1044,"geoDracoError":null,"geoMeshoptT":1896,"geoMeshoptTError":null,"geoMeshoptG":1816,"geoMeshoptGError":null},{"name":"SimpleTexture","originalSize":4348,"draco":4404,"dracoError":null,"meshoptT":5200,"meshoptTError":null,"meshoptG":5280,"meshoptGError":null,"geoOriginal":740,"geoDraco":792,"geoDracoError":null,"geoMeshoptT":1344,"geoMeshoptTError":null,"geoMeshoptG":1308,"geoMeshoptGError":null},{"name":"UnlitTest","originalSize":4028,"draco":2420,"dracoError":null,"meshoptT":2976,"meshoptTError":null,"meshoptG":2004,"meshoptGError":null,"geoOriginal":2776,"geoDraco":2020,"geoDracoError":null,"geoMeshoptT":2496,"geoMeshoptTError":null,"geoMeshoptG":2004,"geoMeshoptGError":null},{"name":"CubeVisibility","originalSize":2824,"draco":3264,"dracoError":null,"meshoptT":3452,"meshoptTError":null,"meshoptG":2960,"meshoptGError":null,"geoOriginal":2668,"geoDraco":3104,"geoDracoError":null,"geoMeshoptT":3296,"geoMeshoptTError":null,"geoMeshoptG":2960,"geoMeshoptGError":null},{"name":"LightVisibility","originalSize":2460,"draco":2460,"dracoError":null,"meshoptT":3412,"meshoptTError":null,"meshoptG":2624,"meshoptGError":null,"geoOriginal":2304,"geoDraco":2300,"geoDracoError":null,"geoMeshoptT":3256,"geoMeshoptTError":null,"geoMeshoptG":2624,"geoMeshoptGError":null},{"name":"MeshPrimitiveModes","originalSize":2420,"draco":4220,"dracoError":null,"meshoptT":3764,"meshoptTError":null,"meshoptG":2524,"meshoptGError":null,"geoOriginal":2420,"geoDraco":4220,"geoDracoError":null,"geoMeshoptT":3764,"geoMeshoptTError":null,"geoMeshoptG":2524,"geoMeshoptGError":null},{"name":"BoxVertexColors","originalSize":1728,"draco":984,"dracoError":null,"meshoptT":2128,"meshoptTError":null,"meshoptG":2104,"meshoptGError":null,"geoOriginal":1728,"geoDraco":984,"geoDracoError":null,"geoMeshoptT":2128,"geoMeshoptTError":null,"geoMeshoptG":2104,"geoMeshoptGError":null},{"name":"Box","originalSize":1580,"draco":1084,"dracoError":null,"meshoptT":1940,"meshoptTError":null,"meshoptG":1852,"meshoptGError":null,"geoOriginal":1580,"geoDraco":1084,"geoDracoError":null,"geoMeshoptT":1940,"geoMeshoptTError":null,"geoMeshoptG":1852,"geoMeshoptGError":null},{"name":"BoxInterleaved","originalSize":1548,"draco":1052,"dracoError":null,"meshoptT":1908,"meshoptTError":null,"meshoptG":1820,"meshoptGError":null,"geoOriginal":1548,"geoDraco":1052,"geoDracoError":null,"geoMeshoptT":1908,"geoMeshoptTError":null,"geoMeshoptG":1820,"geoMeshoptGError":null},{"name":"Cameras","originalSize":964,"draco":1020,"dracoError":null,"meshoptT":1640,"meshoptTError":null,"meshoptG":1552,"meshoptGError":null,"geoOriginal":964,"geoDraco":1020,"geoDracoError":null,"geoMeshoptT":1640,"geoMeshoptTError":null,"geoMeshoptG":1552,"geoMeshoptGError":null},{"name":"SimpleSparseAccessor","originalSize":964,"draco":1076,"dracoError":null,"meshoptT":1312,"meshoptTError":null,"meshoptG":1288,"meshoptGError":null,"geoOriginal":964,"geoDraco":1076,"geoDracoError":null,"geoMeshoptT":1312,"geoMeshoptTError":null,"geoMeshoptG":1288,"geoMeshoptGError":null},{"name":"SimpleMeshes","originalSize":808,"draco":868,"dracoError":null,"meshoptT":1700,"meshoptTError":null,"meshoptG":1752,"meshoptGError":null,"geoOriginal":808,"geoDraco":868,"geoDracoError":null,"geoMeshoptT":1700,"geoMeshoptTError":null,"geoMeshoptG":1752,"geoMeshoptGError":null},{"name":"SimpleMaterial","originalSize":780,"draco":852,"dracoError":null,"meshoptT":1400,"meshoptTError":null,"meshoptG":1384,"meshoptGError":null,"geoOriginal":780,"geoDraco":852,"geoDracoError":null,"geoMeshoptT":1400,"geoMeshoptTError":null,"geoMeshoptG":1384,"geoMeshoptGError":null},{"name":"Triangle","originalSize":648,"draco":720,"dracoError":null,"meshoptT":1264,"meshoptTError":null,"meshoptG":1232,"meshoptGError":null,"geoOriginal":648,"geoDraco":720,"geoDracoError":null,"geoMeshoptT":1264,"geoMeshoptTError":null,"geoMeshoptG":1232,"geoMeshoptGError":null},{"name":"TriangleWithoutIndices","originalSize":492,"draco":720,"dracoError":null,"meshoptT":948,"meshoptTError":null,"meshoptG":1232,"meshoptGError":null,"geoOriginal":492,"geoDraco":720,"geoDracoError":null,"geoMeshoptT":948,"geoMeshoptTError":null,"geoMeshoptG":1232,"geoMeshoptGError":null}];
+
+const STATS = {
+  total: {"draco":{"count":141,"failed":0,"avgSavings":5.923662559482623,"medianSavings":14.303410498562386,"minSavings":-944.2120875046347,"maxSavings":95.68934914397936},"meshoptTransform":{"count":141,"failed":0,"avgSavings":21.607660677627223,"medianSavings":17.563252019119822,"minSavings":-110.3960396039604,"maxSavings":96.67738967589543},"meshoptGltfpack":{"count":136,"failed":5,"avgSavings":24.90881747713655,"medianSavings":19.263174081385927,"minSavings":-150.40650406504062,"maxSavings":98.6927933982804},"wins":{"draco":85,"meshoptTransform":13,"meshoptGltfpack":43,"tie":0}},
+  geometry: {"draco":{"count":141,"failed":0,"avgSavings":31.190387276112638,"medianSavings":80.50836656288124,"minSavings":-1190.2575247709851,"maxSavings":97.22684096537265},"meshoptTransform":{"count":141,"failed":0,"avgSavings":47.165785975398705,"medianSavings":72.55084567548893,"minSavings":-110.3960396039604,"maxSavings":96.75489323359328},"meshoptGltfpack":{"count":137,"failed":4,"avgSavings":57.97163782983097,"medianSavings":78.76003048370467,"minSavings":-150.40650406504062,"maxSavings":98.78879817873552},"wins":{"draco":83,"meshoptTransform":6,"meshoptGltfpack":52,"tie":0}},
+};
+const MODEL_COUNTS = { total: 141, geo: 141, failed: 5 };
+
+let currentView = 'total';
+
+// ── Helpers ──
+function fmtSize(b) {
+  if (b == null) return '\u2014';
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(2) + ' MB';
+}
+function pctVal(orig, comp) {
+  if (orig == null || comp == null || orig === 0) return null;
+  return (1 - comp / orig) * 100;
+}
+
+// ── View accessors ──
+function origSize(d) { return currentView === 'total' ? d.originalSize : d.geoOriginal; }
+function mSize(d, m) {
+  if (currentView === 'total') {
+    return m === 'draco' ? d.draco : m === 'meshoptT' ? d.meshoptT : d.meshoptG;
+  }
+  return m === 'draco' ? d.geoDraco : m === 'meshoptT' ? d.geoMeshoptT : d.geoMeshoptG;
+}
+function mError(d, m) {
+  if (currentView === 'total') {
+    return m === 'draco' ? d.dracoError : m === 'meshoptT' ? d.meshoptTError : d.meshoptGError;
+  }
+  return m === 'draco' ? d.geoDracoError : m === 'meshoptT' ? d.geoMeshoptTError : d.geoMeshoptGError;
+}
+function bestMethod(d) {
+  const methods = ['draco','meshoptT','meshoptG'];
+  const candidates = [];
+  for (const m of methods) {
+    const s = mSize(d, m);
+    if (s != null) candidates.push({ m, s });
+  }
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => a.s - b.s);
+  if (candidates.length > 1 && candidates[0].s === candidates[1].s) return 'tie';
+  return candidates[0].m;
+}
+
+// ── Summary cards ──
+function renderSummary() {
+  const s = currentView === 'total' ? STATS.total : STATS.geometry;
+  const count = currentView === 'total' ? MODEL_COUNTS.total : MODEL_COUNTS.geo;
+  document.getElementById('summaryCards').innerHTML = [
+    cardHTML(count, 'Models Tested', MODEL_COUNTS.failed + ' could not be read', ''),
+    cardHTML(s.draco.avgSavings.toFixed(1) + '%', 'Avg Draco Savings',
+      'Median: ' + s.draco.medianSavings.toFixed(1) + '% &bull; ' + s.draco.count + ' succeeded', 'color-draco'),
+    cardHTML(s.meshoptTransform.avgSavings.toFixed(1) + '%', 'Avg Meshopt (gltf-transform)',
+      'Median: ' + s.meshoptTransform.medianSavings.toFixed(1) + '% &bull; ' + s.meshoptTransform.count + ' succeeded', 'color-meshopt-t'),
+    cardHTML(s.meshoptGltfpack.avgSavings.toFixed(1) + '%', 'Avg Meshopt (gltfpack)',
+      'Median: ' + s.meshoptGltfpack.medianSavings.toFixed(1) + '% &bull; ' + s.meshoptGltfpack.count + ' succeeded', 'color-meshopt-g'),
+  ].join('');
+}
+function cardHTML(value, label, detail, cls) {
+  return '<div class="card"><div class="stat-value ' + cls + '">' + value +
+    '</div><div class="stat-label">' + label + '</div><div class="stat-detail">' + detail + '</div></div>';
+}
+
+// ── Charts ──
+let savingsChart, winsChart, topChart;
+
+function initCharts() {
+  savingsChart = new Chart(document.getElementById('savingsChart'), {
+    type: 'bar',
+    data: { labels: ['Average', 'Median', 'Max'], datasets: [] },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'Savings (%)' } } },
+    },
+  });
+  winsChart = new Chart(document.getElementById('winsChart'), {
+    type: 'doughnut',
+    data: { labels: ['Draco','Meshopt (gltf-transform)','Meshopt (gltfpack)','Tie'], datasets: [{ data: [0,0,0,0], backgroundColor: ['#4285F4','#34A853','#F59E0B','#999'] }] },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } } },
+  });
+  topChart = new Chart(document.getElementById('topModelsChart'), {
+    type: 'bar',
+    data: { labels: [], datasets: [] },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + fmtSize(ctx.raw) } },
+      },
+      scales: { x: { title: { display: true, text: 'File Size (bytes)' }, ticks: { callback: v => fmtSize(v) } } },
+    },
+  });
+}
+
+function updateCharts() {
+  const s = currentView === 'total' ? STATS.total : STATS.geometry;
+
+  // Savings chart
+  savingsChart.data.datasets = [
+    { label: 'Draco', data: [s.draco.avgSavings, s.draco.medianSavings, s.draco.maxSavings], backgroundColor: 'rgba(66,133,244,0.8)' },
+    { label: 'Meshopt (gltf-transform)', data: [s.meshoptTransform.avgSavings, s.meshoptTransform.medianSavings, s.meshoptTransform.maxSavings], backgroundColor: 'rgba(52,168,83,0.8)' },
+    { label: 'Meshopt (gltfpack)', data: [s.meshoptGltfpack.avgSavings, s.meshoptGltfpack.medianSavings, s.meshoptGltfpack.maxSavings], backgroundColor: 'rgba(245,158,11,0.8)' },
+  ];
+  savingsChart.update();
+
+  // Wins chart
+  winsChart.data.datasets[0].data = [s.wins.draco, s.wins.meshoptTransform, s.wins.meshoptGltfpack, s.wins.tie];
+  winsChart.update();
+
+  // Top models chart
+  const filtered = DATA.filter(d => {
+    const o = origSize(d);
+    return o != null && o > 0;
+  }).sort((a, b) => origSize(b) - origSize(a)).slice(0, 30);
+
+  const title = currentView === 'total'
+    ? 'Top 30 Models by Total Size'
+    : 'Top 30 Models by Geometry Size';
+  document.getElementById('topChartTitle').textContent = title;
+
+  topChart.data.labels = filtered.map(d => d.name);
+  topChart.data.datasets = [
+    { label: 'Original', data: filtered.map(d => origSize(d)), backgroundColor: 'rgba(150,150,150,0.4)' },
+    { label: 'Draco', data: filtered.map(d => mSize(d, 'draco')), backgroundColor: 'rgba(66,133,244,0.8)' },
+    { label: 'Meshopt (gltf-transform)', data: filtered.map(d => mSize(d, 'meshoptT')), backgroundColor: 'rgba(52,168,83,0.8)' },
+    { label: 'Meshopt (gltfpack)', data: filtered.map(d => mSize(d, 'meshoptG')), backgroundColor: 'rgba(245,158,11,0.8)' },
+  ];
+  topChart.update();
+}
+
+// ── Table ──
+const searchInput = document.getElementById('search');
+const rowCountEl = document.getElementById('rowCount');
+let sortCol = 'originalSize';
+let sortAsc = false;
+
+function badgeName(m) {
+  if (m === 'draco') return '<span class="badge badge-draco">Draco</span>';
+  if (m === 'meshoptT') return '<span class="badge badge-meshopt-t">Meshopt (gt)</span>';
+  if (m === 'meshoptG') return '<span class="badge badge-meshopt-g">Meshopt (gp)</span>';
+  if (m === 'tie') return '<span class="badge badge-tie">Tie</span>';
+  return '\u2014';
+}
+function sizeCell(size, error, best) {
+  if (error) return '<td class="error-cell" title="' + error.replace(/"/g, '&quot;') + '">Error</td>';
+  if (size == null) return '<td>\u2014</td>';
+  return '<td' + (best ? ' class="best-cell"' : '') + '>' + fmtSize(size) + '</td>';
+}
+function pctCell(orig, comp, best) {
+  const v = pctVal(orig, comp);
+  if (v == null) return '<td>\u2014</td>';
+  const cls = [];
+  if (best) cls.push('best-cell');
+  if (v < 0) cls.push('negative');
+  const attr = cls.length ? ' class="' + cls.join(' ') + '"' : '';
+  return '<td' + attr + '>' + v.toFixed(1) + '%</td>';
+}
+
+function sortVal(d, col) {
+  const o = origSize(d);
+  switch (col) {
+    case 'name': return d.name.toLowerCase();
+    case 'originalSize': return o ?? -1;
+    case 'draco': return mSize(d,'draco') ?? Infinity;
+    case 'dracoSavings': return pctVal(o, mSize(d,'draco')) ?? -Infinity;
+    case 'meshoptT': return mSize(d,'meshoptT') ?? Infinity;
+    case 'meshoptTSavings': return pctVal(o, mSize(d,'meshoptT')) ?? -Infinity;
+    case 'meshoptG': return mSize(d,'meshoptG') ?? Infinity;
+    case 'meshoptGSavings': return pctVal(o, mSize(d,'meshoptG')) ?? -Infinity;
+    case 'best': return bestMethod(d) ?? 'zzz';
+    default: return 0;
+  }
+}
+
+function renderTableHead() {
+  const label = currentView === 'total' ? 'Original' : 'Geo Original';
+  document.getElementById('thead').innerHTML = '<tr>'
+    + '<th data-col="name">Model <span class="sort-arrow">&#9650;</span></th>'
+    + '<th data-col="originalSize">' + label + ' <span class="sort-arrow">&#9650;</span></th>'
+    + '<th data-col="draco">Draco <span class="sort-arrow">&#9650;</span></th>'
+    + '<th data-col="dracoSavings">Savings <span class="sort-arrow">&#9650;</span></th>'
+    + '<th data-col="meshoptT">Meshopt (gt) <span class="sort-arrow">&#9650;</span></th>'
+    + '<th data-col="meshoptTSavings">Savings <span class="sort-arrow">&#9650;</span></th>'
+    + '<th data-col="meshoptG">Meshopt (gp) <span class="sort-arrow">&#9650;</span></th>'
+    + '<th data-col="meshoptGSavings">Savings <span class="sort-arrow">&#9650;</span></th>'
+    + '<th data-col="best">Best <span class="sort-arrow">&#9650;</span></th>'
+    + '</tr>';
+
+  // Re-bind sort handlers
+  document.querySelectorAll('#thead th').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.col;
+      if (sortCol === col) sortAsc = !sortAsc;
+      else { sortCol = col; sortAsc = true; }
+      document.querySelectorAll('#thead th').forEach(h => h.classList.remove('sorted'));
+      th.classList.add('sorted');
+      th.querySelector('.sort-arrow').textContent = sortAsc ? '\u25B2' : '\u25BC';
+      renderTableBody();
+    });
+  });
+}
+
+function renderTableBody() {
+  const q = searchInput.value.toLowerCase();
+  let filtered = DATA.filter(d => {
+    if (!d.name.toLowerCase().includes(q)) return false;
+    // In geometry mode, only show models that have geometry data
+    if (currentView === 'geometry' && d.geoOriginal == null) return false;
+    return true;
+  });
+  filtered.sort((a, b) => {
+    const va = sortVal(a, sortCol), vb = sortVal(b, sortCol);
+    const cmp = typeof va === 'string' ? va.localeCompare(vb) : va - vb;
+    return sortAsc ? cmp : -cmp;
+  });
+  rowCountEl.textContent = filtered.length + ' models';
+  document.getElementById('tbody').innerHTML = filtered.map(d => {
+    const o = origSize(d);
+    const best = bestMethod(d);
+    return '<tr>'
+      + '<td>' + d.name + '</td>'
+      + '<td>' + fmtSize(o) + '</td>'
+      + sizeCell(mSize(d,'draco'), mError(d,'draco'), best === 'draco')
+      + pctCell(o, mSize(d,'draco'), best === 'draco')
+      + sizeCell(mSize(d,'meshoptT'), mError(d,'meshoptT'), best === 'meshoptT')
+      + pctCell(o, mSize(d,'meshoptT'), best === 'meshoptT')
+      + sizeCell(mSize(d,'meshoptG'), mError(d,'meshoptG'), best === 'meshoptG')
+      + pctCell(o, mSize(d,'meshoptG'), best === 'meshoptG')
+      + '<td>' + badgeName(best) + '</td>'
+      + '</tr>';
+  }).join('');
+}
+
+// ── View switching ──
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  renderSummary();
+  updateCharts();
+  renderTableHead();
+  renderTableBody();
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+searchInput.addEventListener('input', renderTableBody);
+
+// ── Init ──
+initCharts();
+switchView('total');
+</script>
+</body>
+</html>
